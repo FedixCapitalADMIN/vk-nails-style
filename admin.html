@@ -14,7 +14,6 @@
       --primary: #9C6ADE;
       --primary-2: #B68CEB;
       --primary-soft: #F4EEFC;
-      --pink-soft: #FDEEF6;
       --text: #2D1B3B;
       --muted: #6C577C;
       --ok: #177E52;
@@ -27,35 +26,28 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bot) 100%);
-      color: var(--text);
-      padding: 14px 12px 98px;
+      color: var(--text); padding: 14px 12px 98px;
     }
-
-    /* Bloqueo por PIN */
     #pin-lock {
       position: fixed; inset: 0; z-index: 9999;
       background: linear-gradient(165deg, #FDF9FC 0%, #EFE5F8 100%);
       display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .pin-card {
-      width: 100%; max-width: 350px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 26px; padding: 26px 22px; text-align: center;
+      width: 100%; max-width: 350px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 26px;
+      padding: 26px 22px; text-align: center;
       box-shadow: 0 18px 42px rgba(132, 82, 189, 0.18);
     }
     .pin-error { color: var(--danger); font-size: 12px; font-weight: 700; margin: 10px 0 0; display: none; }
-
     .wrap { max-width: 560px; margin: 0 auto; }
-
     .topbar {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 24px; padding: 12px 14px; box-shadow: var(--shadow);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 12px 14px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo {
@@ -70,7 +62,6 @@
     .brand-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 12px; color: var(--muted); text-transform: capitalize; }
     .top-actions { display: flex; align-items: center; gap: 6px; }
-
     .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi {
       background: var(--card); border: 1px solid var(--border);
@@ -78,7 +69,6 @@
     }
     .kpi strong { font-size: 20px; display: block; color: var(--text); }
     .kpi span { font-size: 11px; color: var(--muted); }
-
     .section-hdr {
       display: flex; align-items: center; justify-content: space-between;
       margin: 14px 2px 8px; font-size: 13px; font-weight: 800; color: var(--text);
@@ -86,7 +76,6 @@
     .section-hdr button {
       background: none; border: none; color: var(--primary); font-weight: 700; font-size: 12px; cursor: pointer; padding: 0;
     }
-
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 10px;
@@ -100,7 +89,6 @@
     .appt-meta { flex: 1; min-width: 0; }
     .appt-name { font-size: 15px; font-weight: 800; }
     .appt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
     .pill {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
       font-size: 11px; font-weight: 700; margin-top: 5px;
@@ -109,7 +97,6 @@
     .pill-warn { background: var(--warn-soft); color: var(--warn); }
     .pill-due { background: var(--danger-soft); color: var(--danger); }
     .pill-info { background: var(--primary-soft); color: var(--primary); }
-
     .btn {
       border: none; border-radius: 12px; padding: 8px 11px;
       font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
@@ -128,12 +115,10 @@
       position: absolute; top: 6px; right: 7px; width: 8px; height: 8px;
       border-radius: 50%; background: var(--danger); display: none;
     }
-
     .thumb {
       width: 48px; height: 48px; border-radius: 12px; object-fit: cover;
       border: 1px solid var(--border-strong); cursor: pointer; flex: 0 0 auto;
     }
-
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
     input, select, textarea {
       width: 100%; padding: 11px 12px; border-radius: 13px;
@@ -141,12 +126,10 @@
       color: var(--text); font-size: 14px; outline: none; font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; }
-
     .match-box {
       display: none; margin-top: 6px; padding: 9px 11px; border-radius: 12px;
       background: var(--warn-soft); color: var(--warn); font-size: 12px; font-weight: 600;
     }
-
     .fab {
       position: fixed; right: 16px; bottom: 84px; z-index: 35;
       width: 56px; height: 56px; border-radius: 50%; border: none;
@@ -154,7 +137,6 @@
       color: #fff; font-size: 28px; cursor: pointer;
       box-shadow: 0 12px 24px rgba(156,106,222,0.35);
     }
-
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
@@ -168,91 +150,49 @@
     }
     .nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .nav button.active { background: var(--primary-soft); color: var(--primary); }
-
     .section { display: none; }
     .section.active { display: block; }
-
-    /* Modales con estética perlada mejorada */
     .modal {
       position: fixed; inset: 0; z-index: 80;
-      background: rgba(45, 27, 59, 0.42);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(45, 27, 59, 0.42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-card {
       width: 100%; max-width: 440px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FCF9FE 100%);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 20px 18px 22px;
-      max-height: 90vh; overflow: auto;
+      border: 1px solid var(--border); border-radius: 28px;
+      padding: 20px 18px 22px; max-height: 90vh; overflow: auto;
       box-shadow: 0 22px 48px rgba(45, 27, 59, 0.22);
     }
     .modal-card .row-between {
-      padding-bottom: 12px;
-      margin-bottom: 10px !important;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px; margin-bottom: 10px !important; border-bottom: 1px solid var(--border);
     }
-    #appt-modal-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .modal-card label {
-      margin: 12px 0 5px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .modal-card input,
-    .modal-card select,
-    .modal-card textarea {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 12px 13px;
-      box-shadow: 0 2px 6px rgba(156, 106, 222, 0.04);
-      transition: border-color .18s ease, box-shadow .18s ease;
-    }
-    .modal-card input:focus,
-    .modal-card select:focus,
-    .modal-card textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(156, 106, 222, 0.14);
+    #appt-modal-title { font-size: 18px; font-weight: 800; color: var(--text); }
+    .modal-card label { margin: 12px 0 5px; font-size: 12px; color: var(--muted); }
+    .modal-card input, .modal-card select, .modal-card textarea {
+      background: #FFFFFF; border: 1.5px solid var(--border-strong); border-radius: 14px;
+      padding: 12px 13px; box-shadow: 0 2px 6px rgba(156, 106, 222, 0.04);
     }
     .modal-card select {
-      appearance: none;
-      -webkit-appearance: none;
+      appearance: none; -webkit-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239C6ADE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 36px;
+      background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px;
     }
     .photo-drop {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 13px 12px;
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 14px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 13px; font-weight: 700;
-      cursor: pointer; text-align: center;
-      transition: background .18s ease, border-color .18s ease;
+      width: 100%; padding: 13px 12px; border: 1.5px dashed var(--border-strong);
+      border-radius: 14px; background: var(--primary-soft); color: var(--primary);
+      font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
     }
-    .photo-drop:active { background: #E9DCFA; border-color: var(--primary); }
     #appt-form button[type="submit"] {
-      border-radius: 16px;
-      padding: 13px;
-      font-size: 15px;
+      border-radius: 16px; padding: 13px; font-size: 15px;
       box-shadow: 0 10px 22px rgba(156, 106, 222, 0.30);
     }
-
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .actions-gap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: flex-end; }
   </style>
 </head>
 <body>
-  <!-- Bloqueo por PIN -->
   <div id="pin-lock">
     <div class="pin-card">
       <div class="logo" style="margin:0 auto 12px;width:60px;height:60px;">V&amp;K<span>ADMIN</span></div>
@@ -287,7 +227,6 @@
       <div class="kpi"><strong id="kpi-ingresos">$0</strong><span>Ingresos mes</span></div>
     </div>
 
-    <!-- INICIO -->
     <section id="tab-inicio" class="section active">
       <div class="section-hdr">
         <span>Próximas citas</span>
@@ -302,7 +241,6 @@
       <div id="home-recalls"></div>
     </section>
 
-    <!-- AGENDA -->
     <section id="tab-agenda" class="section">
       <div class="card">
         <div class="row-between">
@@ -318,7 +256,6 @@
       <div id="agenda-list"></div>
     </section>
 
-    <!-- CLIENTAS -->
     <section id="tab-clientas" class="section">
       <div class="card">
         <input id="search-client" type="search" placeholder="Buscar clienta por nombre o teléfono..." oninput="render()" />
@@ -326,7 +263,6 @@
       <div id="clients-list"></div>
     </section>
 
-    <!-- CONTROL -->
     <section id="tab-control" class="section">
       <div class="card">
         <strong>Configuración del salón</strong>
@@ -336,23 +272,9 @@
         <input id="cfg-days" type="number" min="7" max="60" />
         <button class="btn btn-primary" style="margin-top:12px;" onclick="saveSettings()">Guardar ajustes</button>
       </div>
-
       <div class="card">
-        <strong>Unificación y duplicados</strong>
-        <p style="font-size:12px;color:var(--muted);margin:6px 0 10px;">
-          Normaliza teléfonos por los últimos 10 dígitos para fusionar fichas repetidas y conservar su historial.
-        </p>
-        <button class="btn btn-soft" onclick="mergeDuplicates()">Fusionar clientas duplicadas</button>
-        <div id="merge-msg" style="font-size:12px;color:var(--ok);font-weight:700;margin-top:8px;"></div>
-      </div>
-
-      <div class="card">
-        <strong>Respaldo local (JSON)</strong>
-        <div class="actions-gap" style="justify-content:flex-start;">
-          <button class="btn btn-soft" onclick="exportBackup()">Exportar JSON</button>
-          <button class="btn btn-soft" onclick="document.getElementById('import-file').click()">Importar JSON</button>
-          <input id="import-file" type="file" accept="application/json" style="display:none;" onchange="importBackup(this)" />
-        </div>
+        <strong>Estado de sincronización</strong>
+        <p id="sync-status" style="font-size:12px;color:var(--ok);font-weight:700;margin:6px 0 0;">Conectando con Firebase...</p>
       </div>
     </section>
   </div>
@@ -466,13 +388,37 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDcVeaJGNkF33FiLq9tkCOLJp1u4e1kG4w",
+      authDomain: "vk-nails-style.firebaseapp.com",
+      projectId: "vk-nails-style",
+      storageBucket: "vk-nails-style.firebasestorage.app",
+      messagingSenderId: "498568622322",
+      appId: "1:498568622322:web:408a857ac113d93070206b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const ADMIN_PIN = 'Carpediem*852.*';
     const PIN_SESSION_KEY = 'vk_admin_pin_ok_v1';
-    const STORAGE_KEY = 'vk_nails_admin_state_v1';
-    const DEFAULT_WA = '584122118390'; // 0412 2118390
+    const DEFAULT_WA = '584122118390';
 
-    function unlockWithPin() {
+    let state = {
+      settings: { wa: DEFAULT_WA, recallDays: 21 },
+      clients: [],
+      appointments: []
+    };
+
+    // PIN
+    window.unlockWithPin = function () {
       const val = document.getElementById('pin-input').value;
       if (val === ADMIN_PIN) {
         sessionStorage.setItem(PIN_SESSION_KEY, '1');
@@ -481,93 +427,63 @@
       } else {
         document.getElementById('pin-error').style.display = 'block';
       }
-    }
-    function lockPinSession() {
+    };
+    window.lockPinSession = function () {
       sessionStorage.removeItem(PIN_SESSION_KEY);
       document.getElementById('pin-input').value = '';
       document.getElementById('pin-error').style.display = 'none';
       document.getElementById('pin-lock').style.display = 'flex';
-    }
+    };
     if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') {
       document.getElementById('pin-lock').style.display = 'none';
     }
-    document.getElementById('pin-btn').addEventListener('click', unlockWithPin);
+    document.getElementById('pin-btn').addEventListener('click', window.unlockWithPin);
     document.getElementById('pin-input').addEventListener('keydown', e => {
-      if (e.key === 'Enter') unlockWithPin();
+      if (e.key === 'Enter') window.unlockWithPin();
     });
 
     function normalizePhone10(phone) {
       const digits = String(phone || '').replace(/\D/g, '');
       return digits.length >= 10 ? digits.slice(-10) : digits;
     }
-
     function toIntlWa(phone) {
       const digits = String(phone || '').replace(/\D/g, '');
       if (!digits) return DEFAULT_WA;
       if (digits.startsWith('58') && digits.length >= 12) return digits;
       return '58' + digits.replace(/^0/, '');
     }
-
     function todayISO() {
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
-
-    function offsetISO(days) {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    }
-
     function formatTime12h(t24) {
       const [h, m] = String(t24 || '09:00').split(':').map(Number);
       const period = h >= 12 ? 'PM' : 'AM';
       const h12 = h % 12 === 0 ? 12 : h % 12;
       return h12 + ':' + String(m).padStart(2, '0') + ' ' + period;
     }
-
-    function defaultState() {
-      return {
-        settings: { wa: DEFAULT_WA, recallDays: 21 },
-        clients: [
-          { id: 'c1', name: 'Sofía Herrera', phone: '0412 5550199', notes: 'Acrílicas almendra', lastVisit: offsetISO(-23) },
-          { id: 'c2', name: 'Camila Rojas', phone: '0414 5550101', notes: 'Retoque francés', lastVisit: todayISO() },
-          { id: 'c3', name: 'Isabella Torres', phone: '0424 5550102', notes: 'Polygel natural', lastVisit: offsetISO(-20) }
-        ],
-        appointments: [
-          { id: 'a1', clientId: 'c2', service: 'Retoque / Mantenimiento', date: todayISO(), time: '14:00', price: 20, status: 'Pendiente', notes: '', photo: '' },
-          { id: 'a2', clientId: 'c3', service: 'Polygel', date: offsetISO(1), time: '11:00', price: 28, status: 'Confirmada', notes: '', photo: '' }
-        ]
-      };
-    }
-
-    let state = (() => {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          settings: { wa: parsed.settings?.wa || DEFAULT_WA, recallDays: Number(parsed.settings?.recallDays || 21) },
-          clients: Array.isArray(parsed.clients) ? parsed.clients : [],
-          appointments: Array.isArray(parsed.appointments) ? parsed.appointments : []
-        };
-      } catch (_) {
-        return defaultState();
-      }
-    })();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
     function findClientByPhone(phone) {
       const key = normalizePhone10(phone);
       if (!key) return null;
       return state.clients.find(c => normalizePhone10(c.phone) === key) || null;
     }
 
+    // Escuchar en tiempo real Firestore
+    onSnapshot(collection(db, 'clients'), snap => {
+      state.clients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById('sync-status').textContent = 'Conectado en tiempo real ✓';
+      window.render();
+    }, err => {
+      document.getElementById('sync-status').textContent = 'Error de conexión: ' + err.message;
+    });
+
+    onSnapshot(collection(db, 'appointments'), snap => {
+      state.appointments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      window.render();
+    });
+
     let currentPhotoData = '';
-    function handlePhotoUpload(input) {
+    window.handlePhotoUpload = function (input) {
       const file = input.files && input.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -575,13 +491,12 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const maxW = 720;
+          const maxW = 540;
           const scale = img.width > maxW ? maxW / img.width : 1;
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          currentPhotoData = canvas.toDataURL('image/jpeg', 0.72);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentPhotoData = canvas.toDataURL('image/jpeg', 0.65);
           const prev = document.getElementById('a-photo-preview');
           prev.src = currentPhotoData;
           prev.style.display = 'block';
@@ -589,18 +504,17 @@
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-    }
+    };
 
-    function openPhotoModal(src) {
+    window.openPhotoModal = src => {
       document.getElementById('photo-modal-img').src = src;
       document.getElementById('photo-modal').style.display = 'flex';
-    }
-
-    function closeModal(id) {
+    };
+    window.closeModal = id => {
       document.getElementById(id).style.display = 'none';
-    }
+    };
 
-    function openApptModal(apptId = null) {
+    window.openApptModal = function (apptId = null) {
       document.getElementById('appt-form').reset();
       currentPhotoData = '';
       document.getElementById('a-photo-preview').style.display = 'none';
@@ -617,8 +531,8 @@
         if (a) {
           document.getElementById('appt-modal-title').textContent = 'Editar cita';
           document.getElementById('a-id').value = a.id;
-          document.getElementById('a-phone').value = c?.phone || '';
-          document.getElementById('a-name').value = c?.name || '';
+          document.getElementById('a-phone').value = c?.phone || a.clientPhone || '';
+          document.getElementById('a-name').value = c?.name || a.clientName || '';
           document.getElementById('a-service').value = a.service;
           document.getElementById('a-date').value = a.date;
           document.getElementById('a-time').value = a.time;
@@ -634,10 +548,10 @@
         }
       }
       document.getElementById('appt-modal').style.display = 'flex';
-    }
+    };
 
     let matchedClientId = null;
-    function checkPhoneMatch() {
+    window.checkPhoneMatch = function () {
       const phone = document.getElementById('a-phone').value;
       const match = findClientByPhone(phone);
       const box = document.getElementById('a-match');
@@ -649,18 +563,19 @@
         matchedClientId = null;
         box.style.display = 'none';
       }
-    }
-    function useMatchedClient() {
+    };
+    window.useMatchedClient = function () {
       const c = state.clients.find(x => x.id === matchedClientId);
       if (!c) return;
       document.getElementById('a-name').value = c.name;
       document.getElementById('a-notes').value = c.notes || '';
-    }
+    };
 
-    document.getElementById('appt-form').addEventListener('submit', function (e) {
+    document.getElementById('appt-form').addEventListener('submit', async function (e) {
       e.preventDefault();
       const id = document.getElementById('a-id').value;
       const phone = document.getElementById('a-phone').value.trim();
+      const phoneKey = normalizePhone10(phone);
       const name = document.getElementById('a-name').value.trim();
       const service = document.getElementById('a-service').value;
       const date = document.getElementById('a-date').value;
@@ -669,51 +584,44 @@
       const status = document.getElementById('a-status').value;
       const notes = document.getElementById('a-notes').value.trim();
 
-      let client = findClientByPhone(phone);
-      if (!client) {
-        client = { id: 'c_' + Date.now(), name, phone, notes, lastVisit: date };
-        state.clients.push(client);
-      } else {
-        client.name = name || client.name;
-        client.phone = phone || client.phone;
-        if (!client.lastVisit || date > client.lastVisit) client.lastVisit = date;
-      }
+      const clientId = 'c_' + (phoneKey || Date.now());
+      await setDoc(doc(db, 'clients', clientId), {
+        name, phone, phoneKey, notes, lastVisit: date, updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      const payload = {
+        clientId, clientName: name, clientPhone: phone,
+        service, date, time, price, status, notes, photo: currentPhotoData,
+        updatedAt: serverTimestamp()
+      };
 
       if (id) {
-        const idx = state.appointments.findIndex(x => x.id === id);
-        if (idx >= 0) {
-          state.appointments[idx] = { ...state.appointments[idx], clientId: client.id, service, date, time, price, status, notes, photo: currentPhotoData };
-        }
+        await updateDoc(doc(db, 'appointments', id), payload);
       } else {
-        state.appointments.push({ id: 'a_' + Date.now(), clientId: client.id, service, date, time, price, status, notes, photo: currentPhotoData });
+        await addDoc(collection(db, 'appointments'), { ...payload, createdAt: serverTimestamp() });
       }
-
-      saveState();
-      closeModal('appt-modal');
-      render();
+      window.closeModal('appt-modal');
     });
 
-    function deleteAppt(id) {
+    window.deleteAppt = async function (id) {
       if (!confirm('¿Eliminar esta cita?')) return;
-      state.appointments = state.appointments.filter(a => a.id !== id);
-      saveState();
-      render();
-    }
+      await deleteDoc(doc(db, 'appointments', id));
+    };
 
-    function deleteClient(clientId) {
+    window.deleteClient = async function (clientId) {
       const client = state.clients.find(c => c.id === clientId);
       if (!client) return;
-      const count = state.appointments.filter(a => a.clientId === clientId).length;
-      const msg = count > 0
-        ? `¿Eliminar a "${client.name}" y sus ${count} cita(s) asociadas?`
+      const related = state.appointments.filter(a => a.clientId === clientId);
+      const msg = related.length > 0
+        ? `¿Eliminar a "${client.name}" y sus ${related.length} cita(s) asociadas?`
         : `¿Eliminar la ficha de "${client.name}"?`;
       if (!confirm(msg)) return;
 
-      state.clients = state.clients.filter(c => c.id !== clientId);
-      state.appointments = state.appointments.filter(a => a.clientId !== clientId);
-      saveState();
-      render();
-    }
+      await deleteDoc(doc(db, 'clients', clientId));
+      for (const a of related) {
+        await deleteDoc(doc(db, 'appointments', a.id));
+      }
+    };
 
     function getRecallItems() {
       const daysLimit = Number(state.settings.recallDays || 21);
@@ -729,11 +637,11 @@
     }
 
     function renderApptCard(a, clientMap) {
-      const c = clientMap[a.clientId] || { name: 'Clienta', phone: '' };
+      const c = clientMap[a.clientId] || { name: a.clientName || 'Clienta', phone: a.clientPhone || '' };
       const pillClass = a.status === 'Confirmada' ? 'pill-ok' : (a.status === 'Completada' ? 'pill-info' : 'pill-warn');
       const waText = `Hola ${c.name} ✨, te escribimos de V&K Nails style para confirmar tu cita de ${a.service} el ${a.date} a las ${formatTime12h(a.time)}.`;
       const href = `https://wa.me/${toIntlWa(c.phone)}?text=${encodeURIComponent(waText)}`;
-      const dateTag = a.date === todayISO() ? 'HOY' : a.date.slice(5);
+      const dateTag = a.date === todayISO() ? 'HOY' : (a.date || '').slice(5);
 
       return `
         <div class="card">
@@ -741,7 +649,7 @@
             <div class="time-badge">${dateTag}<br>${formatTime12h(a.time)}</div>
             <div class="appt-meta">
               <div class="appt-name">${c.name}</div>
-              <div class="appt-sub">${a.service} • $${a.price}${a.notes ? ' • ' + a.notes : ''}</div>
+              <div class="appt-sub">${a.service} • $${a.price || 0}${a.notes ? ' • ' + a.notes : ''}</div>
               <span class="pill ${pillClass}">${a.status}</span>
             </div>
             ${a.photo ? `<img class="thumb" src="${a.photo}" onclick="openPhotoModal('${a.photo}')" alt="Ref" />` : ''}
@@ -754,7 +662,7 @@
         </div>`;
     }
 
-    function render() {
+    window.render = function () {
       document.getElementById('date-label').textContent =
         new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -771,11 +679,11 @@
       document.getElementById('kpi-citas').textContent = todayAppts.length;
       document.getElementById('kpi-retoques').textContent = recalls.length;
       document.getElementById('kpi-ingresos').textContent = '$' + monthIncome;
-      document.getElementById('alert-dot').style.display = recalls.length ? 'block' : 'none';
+      document.getElementById('alert-dot').style.display = (recalls.length || state.appointments.some(a => a.status === 'Pendiente')) ? 'block' : 'none';
 
       const sortedAppts = [...state.appointments].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
       document.getElementById('home-appts').innerHTML =
-        sortedAppts.slice(0, 4).map(a => renderApptCard(a, clientMap)).join('') ||
+        sortedAppts.slice(0, 5).map(a => renderApptCard(a, clientMap)).join('') ||
         '<div class="card" style="color:var(--muted);font-size:13px;">No hay citas próximas.</div>';
 
       document.getElementById('home-recalls').innerHTML = recalls.map(r => {
@@ -830,99 +738,32 @@
 
       document.getElementById('cfg-wa').value = state.settings.wa || DEFAULT_WA;
       document.getElementById('cfg-days').value = state.settings.recallDays || 21;
-    }
+    };
 
-    function openAlertsModal() {
+    window.openAlertsModal = function () {
       const recalls = getRecallItems();
-      document.getElementById('alerts-body').innerHTML = recalls.length
-        ? recalls.map(r => `<div class="card"><strong>${r.client.name}</strong><div class="appt-sub">Última visita: ${r.client.lastVisit} (${r.dueIn <= 0 ? 'Vencido / Hoy' : 'Próximo'})</div></div>`).join('')
-        : '<p style="font-size:13px;color:var(--muted);">No hay alertas activas.</p>';
+      const pending = state.appointments.filter(a => a.status === 'Pendiente');
+      document.getElementById('alerts-body').innerHTML =
+        (pending.length ? `<strong>Citas pendientes (${pending.length})</strong>` + pending.map(a => `<div class="card"><strong>${a.clientName || 'Clienta'}</strong><div class="appt-sub">${a.service} • ${a.date} ${formatTime12h(a.time)}</div></div>`).join('') : '') +
+        (recalls.length ? `<strong style="display:block;margin-top:10px;">Retoques (${recalls.length})</strong>` + recalls.map(r => `<div class="card"><strong>${r.client.name}</strong><div class="appt-sub">Última visita: ${r.client.lastVisit}</div></div>`).join('') : '') ||
+        '<p style="font-size:13px;color:var(--muted);">No hay alertas activas.</p>';
       document.getElementById('alerts-modal').style.display = 'flex';
-    }
+    };
 
-    function switchTab(tab) {
+    window.switchTab = function (tab) {
       ['inicio', 'agenda', 'clientas', 'control'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
-    }
+    };
 
-    function saveSettings() {
-      const wa = document.getElementById('cfg-wa').value.replace(/\D/g, '') || DEFAULT_WA;
-      const recallDays = Math.max(7, Math.min(60, Number(document.getElementById('cfg-days').value || 21)));
-      state.settings = { wa, recallDays };
-      saveState();
-      render();
-      alert('Ajustes guardados.');
-    }
+    window.saveSettings = function () {
+      state.settings.wa = document.getElementById('cfg-wa').value.replace(/\D/g, '') || DEFAULT_WA;
+      state.settings.recallDays = Math.max(7, Math.min(60, Number(document.getElementById('cfg-days').value || 21)));
+      alert('Ajustes actualizados en esta sesión.');
+    };
 
-    function mergeDuplicates() {
-      const groups = new Map();
-      for (const c of state.clients) {
-        const key = normalizePhone10(c.phone);
-        if (!key) continue;
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(c);
-      }
-      let merged = 0;
-      const removeIds = new Set();
-
-      for (const [, list] of groups.entries()) {
-        if (list.length < 2) continue;
-        const primary = list[0];
-        for (const dup of list.slice(1)) {
-          removeIds.add(dup.id);
-          merged++;
-          if (dup.lastVisit && (!primary.lastVisit || dup.lastVisit > primary.lastVisit)) primary.lastVisit = dup.lastVisit;
-          if (dup.notes && !String(primary.notes || '').includes(dup.notes)) {
-            primary.notes = [primary.notes, dup.notes].filter(Boolean).join(' • ');
-          }
-          for (const a of state.appointments) {
-            if (a.clientId === dup.id) a.clientId = primary.id;
-          }
-        }
-      }
-      state.clients = state.clients.filter(c => !removeIds.has(c.id));
-      saveState();
-      render();
-      document.getElementById('merge-msg').textContent =
-        merged > 0 ? `Se fusionaron ${merged} ficha(s) duplicada(s).` : 'No había duplicados por teléfono.';
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `vk-nails-backup-${todayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importBackup(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (!Array.isArray(data.clients) || !Array.isArray(data.appointments)) throw new Error('Formato inválido');
-          state = {
-            settings: { wa: data.settings?.wa || DEFAULT_WA, recallDays: Number(data.settings?.recallDays || 21) },
-            clients: data.clients,
-            appointments: data.appointments
-          };
-          saveState();
-          render();
-          alert('Respaldo importado.');
-        } catch (err) {
-          alert('No se pudo importar el JSON: ' + err.message);
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    render();
+    window.render();
   </script>
 </body>
 </html>
