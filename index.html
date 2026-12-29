@@ -121,7 +121,21 @@
     }
     .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
   </style>
+    <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#9C6ADE" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta property="og:title" content="V&K Nails style — Reservar Cita" />
+  <meta property="og:description" content="Agenda tu cita en segundos y confirma por WhatsApp." />
+  <meta property="og:image" content="https://fedixcapitaladmin.github.io/vk-nails-style/icon-512.png" />
+  <meta property="og:type" content="website" />
 </head>
+    <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 <body>
   <div class="wrap">
     <div class="hero">
