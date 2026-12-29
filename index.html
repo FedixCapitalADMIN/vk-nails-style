@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>V&amp;K Nails style — Reservar Cita</title>
+  <style>
+    :root {
+      --bg-top: #FBF6FA;
+      --bg-bot: #F2EAF8;
+      --card: #FFFFFF;
+      --border: #E9DFF5;
+      --border-strong: #D8C7EE;
+      --primary: #9C6ADE;
+      --primary-light: #B58BE8;
+      --primary-soft: #F3ECFA;
+      --text: #2D1B3B;
+      --muted: #6D587D;
+      --ok: #1B8755;
+      --ok-soft: #E9F7EF;
+      --shadow: 0 10px 28px rgba(156, 106, 222, 0.12);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--text);
+      padding: 18px 14px 40px;
+    }
+    .wrap { max-width: 440px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .logo {
+      width: 68px; height: 68px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FDEEF6, #F3ECFA);
+      border: 2px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; color: var(--primary);
+      box-shadow: 0 6px 16px rgba(156,106,222,0.16);
+    }
+    h1 { margin: 0; font-size: 22px; color: var(--text); }
+    .subtitle { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .step-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 700; color: var(--text);
+      margin: 0 0 12px;
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; font-size: 12px; display: inline-flex;
+      align-items: center; justify-content: center;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 13px;
+      border-radius: 14px; border: 1.5px solid var(--border-strong);
+      font-size: 15px; color: var(--text); background: #FCF9FE;
+      outline: none; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary); background: #fff;
+      box-shadow: 0 0 0 3px rgba(156,106,222,0.12);
+    }
+    .slots {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
+    }
+    .slot-btn {
+      padding: 10px 6px; border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #FCF9FE; color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .slot-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 4px 12px rgba(156,106,222,0.28);
+    }
+    .photo-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px; padding: 14px; text-align: center;
+      background: #FCF9FE; cursor: pointer;
+    }
+    .photo-preview {
+      max-width: 100%; max-height: 180px; border-radius: 12px;
+      margin-top: 10px; display: none; border: 1px solid var(--border);
+    }
+    .btn-primary {
+      width: 100%; padding: 14px; border: none; border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(156,106,222,0.28);
+      margin-top: 6px;
+    }
+    .btn-wa {
+      width: 100%; padding: 14px; border: none; border-radius: 16px;
+      background: #25D366; color: #fff; font-size: 16px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center; gap: 8px; margin-top: 12px;
+    }
+    .confirm-box { display: none; text-align: center; }
+    .summary {
+      text-align: left; background: var(--primary-soft);
+      border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.6;
+      margin: 12px 0;
+    }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: var(--ok-soft); color: var(--ok); font-size: 12px; font-weight: 700;
+    }
+    .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="logo">V&amp;K</div>
+      <h1>V&amp;K Nails style</h1>
+      <p class="subtitle">Agenda tu cita en segundos ✨</p>
+    </div>
+
+    <form id="booking-form">
+      <div class="card">
+        <p class="step-title"><span class="step-num">1</span> Elige tu servicio</p>
+        <label for="service">Servicio</label>
+        <select id="service" required>
+          <option value="Acrílicas">Acrílicas</option>
+          <option value="Polygel">Polygel</option>
+          <option value="Semipermanente">Semipermanente</option>
+          <option value="Retoque / Mantenimiento">Retoque / Mantenimiento</option>
+          <option value="Manicura Rusa / Combinada">Manicura Rusa / Combinada</option>
+          <option value="Pedicura Spa">Pedicura Spa</option>
+          <option value="Retiro">Retiro</option>
+        </select>
+
+        <label for="notes">Diseño o detalles (opcional)</label>
+        <textarea id="notes" rows="2" placeholder="Ej: Francés lavanda, flores 3D, largo #2..."></textarea>
+
+        <label>Foto de referencia (opcional)</label>
+        <div class="photo-box" onclick="document.getElementById('ref-photo').click()">
+          <span style="font-size:13px;color:var(--primary);font-weight:600;">📷 Toca para subir imagen de referencia</span>
+          <input type="file" id="ref-photo" accept="image/*" class="hidden" />
+          <img id="photo-preview" class="photo-preview" alt="Vista previa" />
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="step-title"><span class="step-num">2</span> Fecha y hora</p>
+        <label for="date">Fecha</label>
+        <input type="date" id="date" required />
+
+        <label>Horario disponible (9:00 AM a 7:00 PM)</label>
+        <div class="slots" id="time-slots"></div>
+        <input type="hidden" id="selected-time" required />
+      </div>
+
+      <div class="card">
+        <p class="step-title"><span class="step-num">3</span> Tus datos</p>
+        <label for="client-name">Tu nombre</label>
+        <input type="text" id="client-name" placeholder="Ej: Camila Rojas" required />
+
+        <label for="client-phone">Tu WhatsApp</label>
+        <input type="tel" id="client-phone" placeholder="Ej: 0412 1234567" required />
+
+        <button type="submit" class="btn-primary">Confirmar solicitud de cita</button>
+        <p class="note">Al confirmar, podrás enviar tu comprobante directo por WhatsApp al 0412 2118390.</p>
+      </div>
+    </form>
+
+    <div id="confirm-box" class="card confirm-box">
+      <span class="badge">¡Solicitud lista!</span>
+      <h2 style="margin:12px 0 4px;font-size:20px;">¡Gracias por agendar!</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted);">Toca el botón de abajo para enviarnos tu cita por WhatsApp y dejarla confirmada.</p>
+      <div class="summary" id="confirm-summary"></div>
+      <a id="wa-link" class="btn-wa" href="#" target="_blank" rel="noopener">
+        Enviar comprobante por WhatsApp
+      </a>
+      <p class="note" id="photo-reminder" style="display:none;color:var(--primary);font-weight:600;">
+        📎 Recuerda adjuntar tu foto de referencia en el chat de WhatsApp.
+      </p>
+      <button type="button" class="btn-primary" style="background:var(--primary-soft);color:var(--primary);box-shadow:none;margin-top:14px;" onclick="location.reload()">
+        Agendar otra cita
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const BUSINESS_WA = '584122118390'; // 0412 2118390
+    const HOURS = [
+      '09:00', '10:00', '11:00', '12:00',
+      '13:00', '14:00', '15:00', '16:00',
+      '17:00', '18:00', '19:00'
+    ];
+
+    function formatTime12h(t24) {
+      const [hStr, mStr] = t24.split(':');
+      const h = Number(hStr);
+      const period = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return h12 + ':' + mStr + ' ' + period;
+    }
+
+    function formatDateLong(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
+    const dateInput = document.getElementById('date');
+    const now = new Date();
+    const todayISO = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    dateInput.min = todayISO;
+    dateInput.value = todayISO;
+
+    const slotsEl = document.getElementById('time-slots');
+    const timeInput = document.getElementById('selected-time');
+    HOURS.forEach(h => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot-btn';
+      btn.textContent = formatTime12h(h);
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        timeInput.value = h;
+      });
+      slotsEl.appendChild(btn);
+    });
+
+    let hasPhoto = false;
+    document.getElementById('ref-photo').addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      hasPhoto = true;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById('photo-preview');
+        img.src = e.target.result;
+        img.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const time = timeInput.value;
+      if (!time) {
+        alert('Por favor selecciona un horario.');
+        return;
+      }
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const service = document.getElementById('service').value;
+      const date = dateInput.value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const timeLabel = formatTime12h(time);
+      const dateLabel = formatDateLong(date);
+
+      document.getElementById('confirm-summary').innerHTML =
+        '<strong>Clienta:</strong> ' + name + '<br>' +
+        '<strong>WhatsApp:</strong> ' + phone + '<br>' +
+        '<strong>Servicio:</strong> ' + service + '<br>' +
+        '<strong>Fecha:</strong> ' + dateLabel + '<br>' +
+        '<strong>Hora:</strong> ' + timeLabel +
+        (notes ? '<br><strong>Detalles:</strong> ' + notes : '');
+
+      const msg =
+        'Hola V&K Nails style ✨, quiero agendar una cita:\n\n' +
+        '• *Clienta:* ' + name + '\n' +
+        '• *WhatsApp:* ' + phone + '\n' +
+        '• *Servicio:* ' + service + '\n' +
+        '• *Fecha:* ' + dateLabel + '\n' +
+        '• *Hora:* ' + timeLabel +
+        (notes ? '\n• *Detalles:* ' + notes : '') +
+        (hasPhoto ? '\n• *Nota:* Te envío foto de referencia por aquí.' : '');
+
+      document.getElementById('wa-link').href = 'https://wa.me/' + BUSINESS_WA + '?text=' + encodeURIComponent(msg);
+      if (hasPhoto) document.getElementById('photo-reminder').style.display = 'block';
+
+      document.getElementById('booking-form').style.display = 'none';
+      document.getElementById('confirm-box').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
