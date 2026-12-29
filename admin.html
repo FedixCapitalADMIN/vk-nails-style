@@ -1,1837 +1,520 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>V&amp;K Nails style — Agenda &amp; Clientas</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        pearlBg: '#fcf7fa',
-                        pearlSoft: '#f6eef7',
-                        pearlBlush: '#f2e4f0',
-                        lilacLight: '#efe4f7',
-                        lilac: '#b57edc',
-                        lilacDeep: '#8e54c7',
-                        orchid: '#a370d6',
-                        rosePearl: '#e091b8',
-                        roseBlush: '#d98cb3',
-                        ink: '#341f38',
-                        mauve: '#6f5675',
-                        mint: '#2f9e6e',
-                        mintSoft: '#e7f8ef',
-                        whatsapp: '#25D366',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html, body {
-            background-color: #f4ebf5;
-            color: #341f38;
-            -webkit-tap-highlight-color: transparent;
-            overscroll-behavior-y: none;
-        }
-        .app-shell {
-            max-width: 480px;
-            margin: 0 auto;
-            min-height: 100vh;
-            background:
-                radial-gradient(circle at 12% 0%, rgba(181, 126, 220, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 92% 18%, rgba(224, 145, 184, 0.18) 0%, transparent 44%),
-                linear-gradient(180deg, #fcf7fa 0%, #f6eef7 52%, #f2e4f0 100%);
-            box-shadow: 0 0 60px rgba(142, 84, 199, 0.14);
-            position: relative;
-        }
-        .vk-card {
-            background-color: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(163, 112, 214, 0.22);
-            box-shadow: 0 8px 24px rgba(163, 112, 214, 0.10);
-        }
-        .vk-hero {
-            background: linear-gradient(135deg, #ffffff 0%, #f9eff8 52%, #efe4f7 100%);
-            border: 1px solid rgba(163, 112, 214, 0.30);
-            box-shadow: 0 12px 30px rgba(163, 112, 214, 0.16), inset 0 0 24px rgba(255, 255, 255, 0.85);
-        }
-        .vk-accent-btn {
-            background: linear-gradient(135deg, #b57edc 0%, #a370d6 50%, #d98cb3 100%);
-            color: #ffffff;
-            box-shadow: 0 6px 18px rgba(142, 84, 199, 0.28);
-        }
-        .vk-accent-text {
-            background: linear-gradient(135deg, #8e54c7 0%, #a370d6 55%, #d98cb3 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .vk-input {
-            background-color: #ffffff;
-            border: 1px solid rgba(163, 112, 214, 0.28);
-            color: #341f38;
-            color-scheme: light;
-        }
-        .vk-input::placeholder { color: rgba(111, 86, 117, 0.55); }
-        .vk-input:focus {
-            border-color: #8e54c7;
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(181, 126, 220, 0.20);
-        }
-        .ring-glow {
-            box-shadow: 0 4px 16px rgba(163, 112, 214, 0.26), 0 0 0 2px rgba(255, 255, 255, 0.9);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .sheet-backdrop {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-        .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
-        .sheet-panel {
-            transform: translateY(100%);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            background: linear-gradient(180deg, #ffffff 0%, #f8f0f9 100%);
-            border-top: 1px solid rgba(163, 112, 214, 0.28);
-        }
-        .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
-        .toast-item { animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateY(-14px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .safe-bottom { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
-        .nav-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-        input, select, textarea { font-size: 16px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>V&amp;K Nails style — Panel Manicurista</title>
+  <style>
+    :root {
+      --bg-top: #FBF6FA;
+      --bg-bot: #F2EAF8;
+      --card: #FFFFFF;
+      --border: #E9DFF5;
+      --border-strong: #D8C7EE;
+      --primary: #9C6ADE;
+      --primary-light: #B58BE8;
+      --primary-soft: #F3ECFA;
+      --text: #2D1B3B;
+      --muted: #6D587D;
+      --ok: #1B8755;
+      --ok-soft: #E9F7EF;
+      --warn: #B76E00;
+      --warn-soft: #FFF6E5;
+      --danger: #C62828;
+      --shadow: 0 10px 28px rgba(156, 106, 222, 0.12);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--text);
+      padding: 16px 14px 92px;
+    }
+
+    /* Bloqueo de sesión por PIN (filtro visual en HTML estático) */
+    #pin-lock {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(160deg, #FBF6FA, #F2EAF8);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .pin-card {
+      width: 100%; max-width: 340px;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 24px; padding: 26px 22px; text-align: center;
+      box-shadow: 0 16px 38px rgba(156,106,222,0.18);
+    }
+    .pin-card h2 { margin: 0 0 6px; font-size: 20px; }
+    .pin-card p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .pin-input {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1.5px solid var(--border-strong); font-size: 16px;
+      text-align: center; letter-spacing: 2px; margin-bottom: 12px;
+      outline: none; color: var(--text); background: #FCF9FE;
+    }
+    .pin-error { color: var(--danger); font-size: 12px; margin: 8px 0 0; display: none; font-weight: 600; }
+
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 12px 16px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #FDEEF6, #F3ECFA);
+      border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--primary); font-size: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 16px; }
+    .brand small { color: var(--muted); font-size: 12px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px; box-shadow: var(--shadow);
+    }
+    .kpi strong { display: block; font-size: 20px; }
+    .kpi span { font-size: 11px; color: var(--muted); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 9px 12px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+    }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-wa { background: #E9F7EF; color: var(--ok); text-decoration: none; display: inline-flex; align-items: center; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border-strong); font-size: 14px;
+      background: #FCF9FE; color: var(--text); outline: none;
+    }
+    .match-alert {
+      display: none; margin-top: 6px; padding: 8px 10px;
+      border-radius: 12px; background: var(--warn-soft); color: var(--warn);
+      font-size: 12px; font-weight: 600;
+    }
+
+    .fab {
+      position: fixed; right: 18px; bottom: 78px; z-index: 30;
+      width: 56px; height: 56px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; font-size: 28px; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(156,106,222,0.35);
+    }
+
+    .nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+    }
+    .nav button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 6px 4px; cursor: pointer;
+      border-radius: 12px;
+    }
+    .nav button.active { color: var(--primary); background: var(--primary-soft); }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 50; background: rgba(45,27,59,0.45);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 420px; background: #fff; border-radius: 22px;
+      padding: 18px; max-height: 90vh; overflow: auto;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+  </style>
 </head>
-<body class="font-sans antialiased text-ink">
-
-    <div class="app-shell flex flex-col">
-        <!-- Encabezado superior único -->
-        <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-orchid/20 px-4 py-3 flex items-center justify-between gap-2 shadow-[0_4px_16px_rgba(163,112,214,0.08)]">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-11 h-11 rounded-full shrink-0 overflow-hidden bg-white ring-glow flex items-center justify-center">
-                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo V&amp;K Nails style">
-                        <defs>
-                            <linearGradient id="hdrRing" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#b57edc"/>
-                                <stop offset="50%" stop-color="#e091b8"/>
-                                <stop offset="100%" stop-color="#8e54c7"/>
-                            </linearGradient>
-                            <radialGradient id="hdrBg" cx="50%" cy="40%" r="60%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#f3e7f7"/>
-                            </radialGradient>
-                        </defs>
-                        <rect width="120" height="120" fill="url(#hdrBg)"/>
-                        <circle cx="60" cy="60" r="53" fill="none" stroke="url(#hdrRing)" stroke-width="3.2"/>
-                        <circle cx="60" cy="60" r="48" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
-                        <path d="M62 21 L63.5 25.5 L68 27 L63.5 28.5 L62 33 L60.5 28.5 L56 27 L60.5 25.5 Z" fill="#ffffff"/>
-                        <path d="M49 32 L50 34.8 L52.8 35.8 L50 36.8 L49 39.6 L48 36.8 L45.2 35.8 L48 34.8 Z" fill="#b57edc" opacity="0.85"/>
-                        <path d="M84 40 L84.8 42.2 L87 43 L84.8 43.8 L84 46 L83.2 43.8 L81 43 L83.2 42.2 Z" fill="#e091b8" opacity="0.9"/>
-                        <path d="M22 36 L34 72 L46 36" fill="none" stroke="url(#hdrRing)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <text x="31" y="61" fill="#341f38" font-family="Playfair Display, serif" font-size="11" font-style="italic" font-weight="700">&amp;</text>
-                        <path d="M39 58 C46 54, 52 50, 56 46 M39 58 C47 64, 52 72, 58 80" fill="none" stroke="url(#hdrRing)" stroke-width="4.4" stroke-linecap="round"/>
-                        <text x="74" y="75" text-anchor="middle" fill="#341f38" font-family="Playfair Display, serif" font-size="22" font-style="italic" font-weight="700">Nails</text>
-                        <text x="72" y="88" text-anchor="middle" fill="#8e54c7" font-family="Playfair Display, serif" font-size="10.5" font-style="italic" font-weight="600">style</text>
-                    </svg>
-                </div>
-                <div class="min-w-0">
-                    <h1 class="font-display text-lg font-bold vk-accent-text leading-tight truncate">V&amp;K Nails style</h1>
-                    <p id="header-date" class="text-[11px] text-mauve font-medium capitalize truncate">Hoy</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="window.openClientPortal && window.openClientPortal()" class="px-2.5 py-2 rounded-full bg-lilacLight border border-orchid/30 text-lilacDeep text-[11px] font-bold flex items-center gap-1.5 active:scale-95 transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                    </svg>
-                    <span>Vista Clienta</span>
-                </button>
-                <button type="button" onclick="window.openNotificationBannerOrAlert && window.openNotificationBannerOrAlert()" aria-label="Recordatorios" class="relative w-10 h-10 rounded-full bg-white border border-orchid/25 flex items-center justify-center text-lilacDeep shadow-sm active:scale-95 transition shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-                    </svg>
-                    <span id="bell-badge" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rosePearl ring-2 ring-white"></span>
-                </button>
-            </div>
-        </header>
-
-        <!-- Contenido principal -->
-        <main class="flex-1 px-4 pt-4 safe-bottom">
-
-            <!-- INICIO -->
-            <section id="view-home" class="space-y-4">
-                <div class="vk-hero rounded-3xl p-5 relative overflow-hidden">
-                    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-lilac/20 blur-2xl"></div>
-                    <div class="absolute -left-6 -bottom-10 w-28 h-28 rounded-full bg-rosePearl/25 blur-2xl"></div>
-                    <div class="flex items-center justify-between gap-3 relative z-10">
-                        <div class="min-w-0">
-                            <p class="text-[10px] uppercase tracking-[0.22em] text-lilacDeep font-bold">V&amp;K Nails style • Agenda</p>
-                            <h2 id="home-greeting" class="font-display text-2xl font-bold text-ink mt-1">¡Buen día!</h2>
-                            <p id="home-summary-text" class="text-xs text-mauve mt-1.5 leading-relaxed">Tu agenda lista para hoy.</p>
-                        </div>
-                        <div class="w-20 h-20 rounded-full shrink-0 overflow-hidden bg-white ring-glow flex items-center justify-center">
-                            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema V&amp;K Nails style">
-                                <defs>
-                                    <linearGradient id="heroRing" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#b57edc"/>
-                                        <stop offset="50%" stop-color="#e091b8"/>
-                                        <stop offset="100%" stop-color="#8e54c7"/>
-                                    </linearGradient>
-                                    <radialGradient id="heroBg" cx="50%" cy="40%" r="60%">
-                                        <stop offset="0%" stop-color="#ffffff"/>
-                                        <stop offset="100%" stop-color="#f2e4f7"/>
-                                    </radialGradient>
-                                </defs>
-                                <rect width="120" height="120" fill="url(#heroBg)"/>
-                                <circle cx="60" cy="60" r="53" fill="none" stroke="url(#heroRing)" stroke-width="3.2"/>
-                                <circle cx="60" cy="60" r="48" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.95"/>
-                                <path d="M62 21 L63.5 25.5 L68 27 L63.5 28.5 L62 33 L60.5 28.5 L56 27 L60.5 25.5 Z" fill="#ffffff"/>
-                                <path d="M49 32 L50 34.8 L52.8 35.8 L50 36.8 L49 39.6 L48 36.8 L45.2 35.8 L48 34.8 Z" fill="#b57edc" opacity="0.85"/>
-                                <path d="M84 40 L84.8 42.2 L87 43 L84.8 43.8 L84 46 L83.2 43.8 L81 43 L83.2 42.2 Z" fill="#e091b8" opacity="0.9"/>
-                                <path d="M22 36 L34 72 L46 36" fill="none" stroke="url(#heroRing)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                                <text x="31" y="61" fill="#341f38" font-family="Playfair Display, serif" font-size="11" font-style="italic" font-weight="700">&amp;</text>
-                                <path d="M39 58 C46 54, 52 50, 56 46 M39 58 C47 64, 52 72, 58 80" fill="none" stroke="url(#heroRing)" stroke-width="4.4" stroke-linecap="round"/>
-                                <text x="74" y="75" text-anchor="middle" fill="#341f38" font-family="Playfair Display, serif" font-size="22" font-style="italic" font-weight="700">Nails</text>
-                                <text x="72" y="88" text-anchor="middle" fill="#8e54c7" font-family="Playfair Display, serif" font-size="10.5" font-style="italic" font-weight="600">style</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- KPIs -->
-                <div class="grid grid-cols-3 gap-2.5">
-                    <button type="button" onclick="window.switchTab('agenda')" class="vk-card rounded-2xl p-3.5 text-left active:scale-95 transition">
-                        <div class="w-8 h-8 rounded-xl bg-lilacLight border border-orchid/25 flex items-center justify-center text-lilacDeep mb-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        </div>
-                        <p id="stat-today-count" class="text-2xl font-bold text-ink leading-none">0</p>
-                        <p class="text-[11px] text-mauve font-medium mt-1">Citas hoy</p>
-                    </button>
-
-                    <button type="button" onclick="window.switchTab('clients')" class="vk-card rounded-2xl p-3.5 text-left active:scale-95 transition">
-                        <div class="w-8 h-8 rounded-xl bg-pink-50 border border-rosePearl/40 flex items-center justify-center text-rosePearl mb-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </div>
-                        <p id="stat-retouch-count" class="text-2xl font-bold text-ink leading-none">0</p>
-                        <p class="text-[11px] text-mauve font-medium mt-1">Por retoque</p>
-                    </button>
-
-                    <button type="button" onclick="window.switchTab('control')" class="vk-card rounded-2xl p-3.5 text-left active:scale-95 transition">
-                        <div class="w-8 h-8 rounded-xl bg-mintSoft border border-mint/25 flex items-center justify-center text-mint mb-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </div>
-                        <p id="stat-month-income" class="text-xl font-bold text-mint leading-none truncate">$0</p>
-                        <p class="text-[11px] text-mauve font-medium mt-1">Este mes</p>
-                    </button>
-                </div>
-
-                <!-- Notificaciones -->
-                <div id="notif-banner" class="vk-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 shrink-0 rounded-full bg-lilacLight border border-orchid/30 text-lilacDeep flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p id="notif-title" class="text-xs font-bold text-ink">Recordatorios activos</p>
-                            <p id="notif-desc" class="text-[11px] text-mauve leading-snug">Activa las alertas del navegador para no olvidar ninguna cita.</p>
-                        </div>
-                    </div>
-                    <button type="button" id="notif-btn" onclick="window.requestBrowserNotifications()" class="shrink-0 vk-accent-btn text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition">
-                        Activar
-                    </button>
-                </div>
-
-                <!-- Próximas citas -->
-                <div>
-                    <div class="flex items-center justify-between mb-2 px-1">
-                        <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-lilac"></span>
-                            Próximas Citas (Hoy y Mañana)
-                        </h3>
-                        <button type="button" onclick="window.switchTab('agenda')" class="text-xs font-bold text-lilacDeep">Ver agenda →</button>
-                    </div>
-                    <div id="home-upcoming-list" class="space-y-2.5"></div>
-                </div>
-
-                <!-- Clientas para retoque -->
-                <div>
-                    <div class="flex items-center justify-between mb-2 px-1">
-                        <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-rosePearl"></span>
-                            Clientas para Retoque / 2da Cita
-                        </h3>
-                        <button type="button" onclick="window.switchTab('clients')" class="text-xs font-bold text-lilacDeep">Ver clientas →</button>
-                    </div>
-                    <div id="home-retouch-list" class="space-y-2.5"></div>
-                </div>
-            </section>
-
-            <!-- AGENDA -->
-            <section id="view-agenda" class="hidden space-y-4">
-                <div class="vk-card rounded-3xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h2 class="font-display text-lg font-bold vk-accent-text">Agenda</h2>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="window.selectToday()" class="text-xs font-bold text-lilacDeep bg-lilacLight border border-orchid/25 px-2.5 py-1.5 rounded-lg active:scale-95 transition">Hoy</button>
-                            <input type="date" id="agenda-date-picker" onchange="window.onAgendaDateChange(this.value)" class="vk-input text-xs font-semibold rounded-lg px-2 py-1.5">
-                        </div>
-                    </div>
-                    <div id="week-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-                </div>
-
-                <div class="flex items-center justify-between px-1">
-                    <p id="agenda-selected-label" class="text-sm font-bold text-ink capitalize">Hoy</p>
-                    <span id="agenda-day-count" class="text-xs font-bold text-lilacDeep bg-lilacLight border border-orchid/25 px-2.5 py-0.5 rounded-full">0 citas</span>
-                </div>
-
-                <div id="agenda-list" class="space-y-3"></div>
-            </section>
-
-            <!-- CLIENTAS -->
-            <section id="view-clients" class="hidden space-y-4">
-                <div class="vk-card rounded-2xl p-2 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-lilac ml-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-                    </svg>
-                    <input type="text" id="client-search" oninput="window.renderClients()" placeholder="Buscar clienta por nombre o teléfono..." class="w-full bg-transparent py-2 pr-3 text-sm text-ink placeholder-mauve/60 outline-none">
-                </div>
-
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="font-display text-lg font-bold vk-accent-text">Mis Clientas</h2>
-                    <button type="button" onclick="window.openClientFormModal()" class="text-xs font-bold vk-accent-btn px-3 py-1.5 rounded-xl active:scale-95 transition">+ Nueva Clienta</button>
-                </div>
-
-                <div class="flex gap-2 overflow-x-auto no-scrollbar">
-                    <button type="button" onclick="window.setClientFilter('all')" id="filter-all" class="filter-chip shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full vk-accent-btn">Todas</button>
-                    <button type="button" onclick="window.setClientFilter('retouch')" id="filter-retouch" class="filter-chip shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-mauve border border-orchid/25">Por retoque</button>
-                    <button type="button" onclick="window.setClientFilter('overdue')" id="filter-overdue" class="filter-chip shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-mauve border border-orchid/25">Vencidas</button>
-                </div>
-
-                <div id="clients-list" class="space-y-3"></div>
-            </section>
-
-            <!-- CONTROL -->
-            <section id="view-control" class="hidden space-y-4">
-                <h2 class="font-display text-xl font-bold vk-accent-text px-1">Control y Ajustes</h2>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="vk-card rounded-2xl p-4">
-                        <p class="text-xs text-mauve font-medium">Ingresos hoy</p>
-                        <p id="fin-today" class="text-2xl font-bold text-ink mt-1">$0</p>
-                    </div>
-                    <div class="vk-card rounded-2xl p-4">
-                        <p class="text-xs text-mauve font-medium">Esta semana</p>
-                        <p id="fin-week" class="text-2xl font-bold text-ink mt-1">$0</p>
-                    </div>
-                    <div class="vk-card rounded-2xl p-4">
-                        <p class="text-xs text-mauve font-medium">Este mes</p>
-                        <p id="fin-month" class="text-2xl font-bold text-mint mt-1">$0</p>
-                    </div>
-                    <div class="vk-card rounded-2xl p-4">
-                        <p class="text-xs text-mauve font-medium">Servicios completados</p>
-                        <p id="fin-services" class="text-2xl font-bold text-ink mt-1">0</p>
-                    </div>
-                </div>
-
-                <div class="vk-card rounded-3xl p-4 space-y-3">
-                    <div>
-                        <h3 class="text-sm font-bold text-ink">Portal de Reservas (?vista=clienta)</h3>
-                        <p class="text-[11px] text-mauve">Configura el WhatsApp de V&amp;K Nails style para recibir solicitudes de tus clientas.</p>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-mauve mb-1">WhatsApp del salón (con código de país)</label>
-                        <input type="tel" id="setting-salon-phone" onchange="window.saveSalonSettings()" placeholder="Ej. 584141234567" class="vk-input w-full rounded-xl px-3 py-2.5 text-sm">
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="window.openClientPortal()" class="vk-accent-btn text-xs font-bold py-2.5 rounded-xl active:scale-95 transition">Abrir Vista Clienta</button>
-                        <button type="button" onclick="window.copyBookingLink()" class="bg-lilacLight border border-orchid/30 text-lilacDeep text-xs font-bold py-2.5 rounded-xl active:scale-95 transition">Copiar enlace</button>
-                    </div>
-                </div>
-
-                <div class="vk-card rounded-3xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-bold text-ink">Servicios y Precios</h3>
-                        <button type="button" onclick="window.openServiceModal()" class="text-xs font-bold text-lilacDeep bg-lilacLight border border-orchid/30 px-2.5 py-1.5 rounded-lg active:scale-95 transition">+ Añadir</button>
-                    </div>
-                    <div id="services-list" class="divide-y divide-orchid/15"></div>
-                </div>
-
-                <div class="vk-card rounded-3xl p-4 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-bold text-ink">Limpieza de Clientas</h3>
-                            <p class="text-[11px] text-mauve">Detecta fichas con el mismo número de teléfono y fusiona su historial.</p>
-                        </div>
-                    </div>
-                    <div id="duplicate-status" class="text-xs font-semibold px-3 py-2 rounded-xl bg-pearlSoft border border-orchid/20 text-mauve">
-                        ✅ Sin perfiles duplicados
-                    </div>
-                    <button type="button" id="unify-duplicates-btn" onclick="window.unifyDuplicateClients()" class="hidden w-full vk-accent-btn text-xs font-bold px-4 py-3 rounded-2xl active:scale-[0.99] transition">
-                        Buscar y fusionar duplicados
-                    </button>
-                </div>
-
-                <div class="vk-card rounded-3xl p-4 space-y-2.5">
-                    <h3 class="text-sm font-bold text-ink">Respaldo y Datos</h3>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="window.exportBackupJSON()" class="bg-lilacLight border border-orchid/25 text-ink text-xs font-bold px-3 py-3 rounded-2xl active:scale-95 transition">Exportar JSON</button>
-                        <button type="button" onclick="document.getElementById('import-json-input').click()" class="bg-lilacLight border border-orchid/25 text-lilacDeep text-xs font-bold px-3 py-3 rounded-2xl active:scale-95 transition">Importar JSON</button>
-                    </div>
-                    <input type="file" id="import-json-input" accept="application/json,.json" class="hidden" onchange="window.importBackupJSON(event)">
-                    <button type="button" onclick="window.openResetConfirm()" class="w-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold px-4 py-3 rounded-2xl active:scale-[0.99] transition">
-                        Gestionar / Resetear datos de ejemplo
-                    </button>
-                </div>
-
-                <p class="text-center text-[11px] text-mauve/80 pb-2">V&amp;K Nails style • Guardado local automático</p>
-            </section>
-        </main>
-
-        <!-- Botón flotante "+" -->
-        <button type="button" id="fab-add-btn" onclick="window.openAppointmentModal()" aria-label="Nueva cita" class="fixed bottom-[4.9rem] right-1/2 translate-x-[calc(min(240px,50vw)-1.2rem)] z-30 w-14 h-14 rounded-full vk-accent-btn flex items-center justify-center active:scale-90 transition border-2 border-white">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-            </svg>
-        </button>
-
-        <!-- Navegación inferior -->
-        <nav id="admin-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-20 bg-white/95 backdrop-blur-md border-t border-orchid/20 shadow-[0_-6px_20px_rgba(163,112,214,0.08)] nav-safe-bottom">
-            <div class="grid grid-cols-4 h-16">
-                <button type="button" onclick="window.switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-lilacDeep font-bold">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    <span class="text-[10px]">Inicio</span>
-                </button>
-                <button type="button" onclick="window.switchTab('agenda')" id="nav-agenda" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-mauve/75">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span class="text-[10px]">Agenda</span>
-                </button>
-                <button type="button" onclick="window.switchTab('clients')" id="nav-clients" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-mauve/75">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    <span class="text-[10px]">Clientas</span>
-                </button>
-                <button type="button" onclick="window.switchTab('control')" id="nav-control" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-mauve/75">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                    <span class="text-[10px]">Control</span>
-                </button>
-            </div>
-        </nav>
+<body>
+  <!-- Bloqueo de sesión con PIN -->
+  <div id="pin-lock">
+    <div class="pin-card">
+      <div class="logo" style="margin:0 auto 10px;width:54px;height:54px;">V&amp;K</div>
+      <h2>Acceso Manicurista</h2>
+      <p>Ingresa tu PIN de sesión para abrir el panel.</p>
+      <input id="pin-input" class="pin-input" type="password" placeholder="PIN de acceso" autocomplete="current-password" />
+      <button id="pin-submit" class="btn btn-primary" style="width:100%;padding:12px;">Entrar</button>
+      <p id="pin-error" class="pin-error">PIN incorrecto. Intenta de nuevo.</p>
     </div>
+  </div>
 
-    <!-- Toasts -->
-    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 w-[92%] max-w-[420px] pointer-events-none"></div>
-
-    <!-- Modal: Nueva / Editar Cita -->
-    <div id="appt-modal" class="sheet-backdrop fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-end justify-center" onclick="window.closeModalOnBackdrop(event, 'appt-modal')">
-        <div class="sheet-panel w-full max-w-[480px] rounded-t-[2rem] max-h-[92vh] overflow-y-auto no-scrollbar p-5 pb-8 shadow-2xl">
-            <div class="w-12 h-1.5 bg-lilac/40 rounded-full mx-auto mb-4"></div>
-            <div class="flex items-center justify-between mb-4">
-                <h3 id="appt-modal-title" class="font-display text-xl font-bold vk-accent-text">Nueva Cita</h3>
-                <button type="button" onclick="window.closeSheet('appt-modal')" class="w-8 h-8 rounded-full bg-lilacLight border border-orchid/25 flex items-center justify-center text-ink">✕</button>
-            </div>
-
-            <form id="appt-form" onsubmit="window.saveAppointment(event)" class="space-y-4">
-                <input type="hidden" id="appt-id">
-
-                <div class="grid grid-cols-2 gap-1.5 bg-pearlSoft p-1 rounded-2xl border border-orchid/20">
-                    <button type="button" id="mode-existing-btn" onclick="window.setClientMode('existing')" class="py-2 text-xs font-bold rounded-xl vk-accent-btn transition">Clienta existente</button>
-                    <button type="button" id="mode-new-btn" onclick="window.setClientMode('new')" class="py-2 text-xs font-bold rounded-xl text-mauve transition">+ Clienta nueva</button>
-                </div>
-
-                <div id="existing-client-wrap">
-                    <label class="block text-xs font-semibold text-mauve mb-1">Clienta</label>
-                    <select id="appt-client-select" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm"></select>
-                </div>
-
-                <div id="new-client-wrap" class="hidden space-y-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Nombre completo</label>
-                        <input type="text" id="new-client-name" placeholder="Ej. María González" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Teléfono / WhatsApp</label>
-                        <input type="tel" id="new-client-phone" oninput="window.checkNewClientPhoneMatch()" placeholder="Ej. 0414-1234567" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                        <div id="phone-match-warning" class="hidden mt-2 rounded-xl bg-lilacLight border border-orchid/35 px-3 py-2 flex items-center justify-between gap-2">
-                            <p id="phone-match-text" class="text-[11px] font-semibold text-ink leading-snug"></p>
-                            <button type="button" id="phone-match-btn" class="shrink-0 vk-accent-btn text-[11px] font-bold px-2.5 py-1.5 rounded-lg active:scale-95 transition">Usar ficha</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Servicio</label>
-                        <select id="appt-service" onchange="window.onServiceSelectChange()" class="vk-input w-full rounded-2xl px-3 py-3 text-sm"></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Precio ($)</label>
-                        <input type="number" id="appt-price" min="0" step="0.5" required class="vk-input w-full rounded-2xl px-3 py-3 text-sm">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Fecha</label>
-                        <input type="date" id="appt-date" onchange="window.updateRetouchPreview(); window.checkScheduleConflict();" required class="vk-input w-full rounded-2xl px-3 py-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Hora</label>
-                        <input type="time" id="appt-time" onchange="window.checkScheduleConflict();" required class="vk-input w-full rounded-2xl px-3 py-3 text-sm">
-                    </div>
-                </div>
-
-                <p id="conflict-warning" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
-
-                <div>
-                    <label class="block text-xs font-semibold text-mauve mb-1.5">Ciclo de retoque / 2da cita</label>
-                    <div class="grid grid-cols-4 gap-1.5">
-                        <button type="button" data-cycle="14" onclick="window.setApptCycle(14)" class="cycle-chip py-2 rounded-xl text-xs font-bold bg-white border border-orchid/25 text-ink">14 días</button>
-                        <button type="button" data-cycle="15" onclick="window.setApptCycle(15)" class="cycle-chip py-2 rounded-xl text-xs font-bold bg-white border border-orchid/25 text-ink">15 días</button>
-                        <button type="button" data-cycle="21" onclick="window.setApptCycle(21)" class="cycle-chip py-2 rounded-xl text-xs font-bold vk-accent-btn">21 días</button>
-                        <button type="button" data-cycle="0" onclick="window.setApptCycle(0)" class="cycle-chip py-2 rounded-xl text-xs font-bold bg-white border border-orchid/25 text-ink">No aplica</button>
-                    </div>
-                    <input type="hidden" id="appt-cycle" value="21">
-                    <p id="retouch-preview" class="text-[11px] text-lilacDeep font-medium mt-1.5"></p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Estado</label>
-                        <select id="appt-status" class="vk-input w-full rounded-2xl px-3 py-3 text-sm">
-                            <option value="Pendiente">Pendiente</option>
-                            <option value="Confirmada">Confirmada</option>
-                            <option value="Completada">Completada</option>
-                            <option value="Cancelada">Cancelada</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Notas / diseño</label>
-                        <input type="text" id="appt-notes" placeholder="Color, largo, detalle..." class="vk-input w-full rounded-2xl px-3 py-3 text-sm">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-mauve mb-1.5">Foto de referencia (opcional)</label>
-                    <input type="file" id="appt-ref-input" accept="image/*" class="hidden" onchange="window.handleRefPhotoUpload(event, 'appt')">
-                    <button type="button" id="appt-ref-dropzone" onclick="document.getElementById('appt-ref-input').click()" class="w-full rounded-2xl border border-dashed border-orchid/45 bg-lilacLight/45 px-3 py-3 text-xs font-bold text-lilacDeep active:scale-[0.99] transition">
-                        📷 Adjuntar foto de referencia
-                    </button>
-                    <div id="appt-ref-preview-wrap" class="hidden mt-1 rounded-2xl border border-orchid/30 bg-white p-2 flex items-center gap-3">
-                        <img id="appt-ref-preview-img" src="" alt="Referencia" onclick="window.openImageLightbox(this.src)" class="w-14 h-14 rounded-xl object-cover border border-orchid/30 shrink-0 cursor-pointer">
-                        <div class="flex-1 flex items-center gap-2">
-                            <button type="button" onclick="document.getElementById('appt-ref-input').click()" class="text-[11px] font-bold bg-lilacLight border border-orchid/30 text-lilacDeep px-2.5 py-1 rounded-lg">Cambiar</button>
-                            <button type="button" onclick="window.removeRefPhoto('appt')" class="text-[11px] font-bold bg-rose-50 border border-rose-200 text-rose-600 px-2.5 py-1 rounded-lg">Quitar</button>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full vk-accent-btn font-bold py-3.5 rounded-2xl active:scale-[0.98] transition text-sm">Guardar Cita</button>
-            </form>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">V&amp;K</div>
+        <div>
+          <h1>V&amp;K Nails style</h1>
+          <small id="today-label">Panel administrativo</small>
         </div>
+      </div>
+      <button class="btn btn-soft" onclick="lockSession()">Bloquear</button>
     </div>
 
-    <!-- Modal: Ficha de Clienta -->
-    <div id="client-detail-modal" class="sheet-backdrop fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-end justify-center" onclick="window.closeModalOnBackdrop(event, 'client-detail-modal')">
-        <div class="sheet-panel w-full max-w-[480px] rounded-t-[2rem] max-h-[92vh] overflow-y-auto no-scrollbar p-5 pb-8 shadow-2xl">
-            <div class="w-12 h-1.5 bg-lilac/40 rounded-full mx-auto mb-4"></div>
-            <div id="client-detail-content"></div>
-        </div>
+    <div class="kpis">
+      <div class="kpi"><strong id="kpi-citas">0</strong><span>Citas</span></div>
+      <div class="kpi"><strong id="kpi-clientas">0</strong><span>Clientas</span></div>
+      <div class="kpi"><strong id="kpi-ingresos">$0</strong><span>Ingresos</span></div>
     </div>
 
-    <!-- Modal: Nueva / Editar Clienta -->
-    <div id="client-form-modal" class="sheet-backdrop fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-end justify-center" onclick="window.closeModalOnBackdrop(event, 'client-form-modal')">
-        <div class="sheet-panel w-full max-w-[480px] rounded-t-[2rem] max-h-[92vh] overflow-y-auto no-scrollbar p-5 pb-8 shadow-2xl">
-            <div class="w-12 h-1.5 bg-lilac/40 rounded-full mx-auto mb-4"></div>
-            <div class="flex items-center justify-between mb-4">
-                <h3 id="client-form-title" class="font-display text-xl font-bold vk-accent-text">Nueva Clienta</h3>
-                <button type="button" onclick="window.closeSheet('client-form-modal')" class="w-8 h-8 rounded-full bg-lilacLight border border-orchid/25 flex items-center justify-center text-ink">✕</button>
+    <!-- Inicio -->
+    <section id="tab-inicio" class="section active">
+      <div id="home-list"></div>
+    </section>
+
+    <!-- Agenda -->
+    <section id="tab-agenda" class="section">
+      <div id="agenda-list"></div>
+    </section>
+
+    <!-- Clientas -->
+    <section id="tab-clientas" class="section">
+      <div id="clients-list"></div>
+    </section>
+
+    <!-- Control / Ajustes -->
+    <section id="tab-control" class="section">
+      <div class="card">
+        <strong>WhatsApp del salón</strong>
+        <label for="cfg-wa">Número internacional (sin + ni espacios)</label>
+        <input id="cfg-wa" type="tel" />
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="saveWaConfig()">Guardar WhatsApp</button>
+      </div>
+      <div class="card">
+        <strong>Limpieza de clientas</strong>
+        <p style="font-size:13px;color:var(--muted);margin:6px 0 10px;">
+          Unifica fichas que compartan los últimos 10 dígitos del teléfono.
+        </p>
+        <button class="btn btn-soft" onclick="mergeDuplicateClients()">Buscar y fusionar duplicados</button>
+        <p id="merge-result" style="font-size:12px;color:var(--ok);margin:8px 0 0;"></p>
+      </div>
+    </section>
+  </div>
+
+  <button class="fab" onclick="openNewModal()" title="Nueva cita">+</button>
+
+  <nav class="nav">
+    <button id="nav-inicio" class="active" onclick="switchTab('inicio')">Inicio</button>
+    <button id="nav-agenda" onclick="switchTab('agenda')">Agenda</button>
+    <button id="nav-clientas" onclick="switchTab('clientas')">Clientas</button>
+    <button id="nav-control" onclick="switchTab('control')">Control</button>
+  </nav>
+
+  <!-- Modal Nueva Cita -->
+  <div id="new-modal" class="modal">
+    <div class="modal-card">
+      <div class="row" style="margin-bottom:8px;">
+        <strong>Nueva cita</strong>
+        <button class="btn btn-soft" onclick="closeNewModal()">Cerrar</button>
+      </div>
+      <form id="new-appt-form">
+        <label for="m-phone">Teléfono de la clienta</label>
+        <input id="m-phone" type="tel" required placeholder="Ej: 0414 1234567" />
+        <div id="m-match" class="match-alert"></div>
+
+        <label for="m-name">Nombre</label>
+        <input id="m-name" type="text" required placeholder="Nombre de la clienta" />
+
+        <label for="m-service">Servicio</label>
+        <select id="m-service">
+          <option value="Acrílicas">Acrílicas</option>
+          <option value="Polygel">Polygel</option>
+          <option value="Semipermanente">Semipermanente</option>
+          <option value="Retoque / Mantenimiento">Retoque / Mantenimiento</option>
+        </select>
+
+        <label for="m-price">Monto ($)</label>
+        <input id="m-price" type="number" min="0" step="1" value="25" required />
+
+        <label for="m-time">Hora</label>
+        <input id="m-time" type="time" value="10:00" required />
+
+        <label for="m-notes">Notas</label>
+        <input id="m-notes" type="text" placeholder="Diseño, largo, tono..." />
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px;">Guardar cita</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = 'Carpediem*852.*';
+    const SESSION_KEY = 'vk_admin_session_ok';
+    const STORAGE_KEY = 'vk_nails_state_v1';
+    const DEFAULT_WA = '584122118390';
+
+    function checkPin() {
+      const val = document.getElementById('pin-input').value;
+      if (val === ADMIN_PIN) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        document.getElementById('pin-lock').style.display = 'none';
+      } else {
+        document.getElementById('pin-error').style.display = 'block';
+      }
+    }
+    function lockSession() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error').style.display = 'none';
+      document.getElementById('pin-lock').style.display = 'flex';
+    }
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      document.getElementById('pin-lock').style.display = 'none';
+    }
+    document.getElementById('pin-submit').addEventListener('click', checkPin);
+    document.getElementById('pin-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkPin();
+    });
+
+    function normalizePhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      return digits.length >= 10 ? digits.slice(-10) : digits;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {
+        wa: DEFAULT_WA,
+        clients: [
+          { id: 'c1', name: 'Camila Rojas', phone: '0412 5550101', notes: 'Almendra suave', firstVisit: '2026-11-10' },
+          { id: 'c2', name: 'Isabella Torres', phone: '0414 5550102', notes: 'Polygel natural', firstVisit: '2026-12-01' }
+        ],
+        appointments: [
+          { id: 'a1', clientId: 'c1', service: 'Retoque / Mantenimiento', price: 20, time: '14:00', status: 'Pendiente', notes: '' },
+          { id: 'a2', clientId: 'c2', service: 'Polygel', price: 28, time: '11:00', status: 'Confirmada', notes: '' }
+        ]
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function findClientByPhone(phone) {
+      const norm = normalizePhone(phone);
+      if (!norm) return null;
+      return state.clients.find(c => normalizePhone(c.phone) === norm) || null;
+    }
+
+    function format12h(t24) {
+      const [h, m] = (t24 || '09:00').split(':').map(Number);
+      const period = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return h12 + ':' + String(m).padStart(2, '0') + ' ' + period;
+    }
+
+    function waLink(phone, text) {
+      const clean = String(phone || '').replace(/\D/g, '');
+      const intl = clean.startsWith('58') ? clean : ('58' + clean.replace(/^0/, ''));
+      return 'https://wa.me/' + intl + '?text=' + encodeURIComponent(text);
+    }
+
+    function render() {
+      document.getElementById('today-label').textContent =
+        new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('cfg-wa').value = state.wa || DEFAULT_WA;
+
+      const totalIncome = state.appointments.reduce((acc, a) => acc + Number(a.price || 0), 0);
+      document.getElementById('kpi-citas').textContent = state.appointments.length;
+      document.getElementById('kpi-clientas').textContent = state.clients.length;
+      document.getElementById('kpi-ingresos').textContent = '$' + totalIncome;
+
+      const byId = Object.fromEntries(state.clients.map(c => [c.id, c]));
+
+      const apptHtml = state.appointments.map(a => {
+        const c = byId[a.clientId] || { name: 'Clienta', phone: '' };
+        const pillClass = a.status === 'Confirmada' ? 'pill-ok' : 'pill-warn';
+        const msg = `Hola ${c.name}, te recordamos tu cita de ${a.service} a las ${format12h(a.time)} en V&K Nails style.`;
+        return `
+          <div class="card">
+            <div class="row">
+              <div>
+                <strong>${c.name}</strong>
+                <div style="font-size:13px;color:var(--muted);">${format12h(a.time)} • ${a.service} • $${a.price}</div>
+              </div>
+              <span class="pill ${pillClass}">${a.status}</span>
             </div>
-            <form onsubmit="window.saveClientForm(event)" class="space-y-3.5">
-                <input type="hidden" id="cf-id">
-                <div>
-                    <label class="block text-xs font-semibold text-mauve mb-1">Nombre completo</label>
-                    <input type="text" id="cf-name" required class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-mauve mb-1">Teléfono / WhatsApp</label>
-                    <input type="tel" id="cf-phone" required class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Primera cita</label>
-                        <input type="date" id="cf-first-visit" class="vk-input w-full rounded-2xl px-3 py-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Ciclo retoque (días)</label>
-                        <input type="number" id="cf-cycle" min="7" max="90" value="21" class="vk-input w-full rounded-2xl px-3 py-3 text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-mauve mb-1">Notas técnicas</label>
-                    <textarea id="cf-notes" rows="3" placeholder="Ej. Prefiere forma almendrada, base nude y tonos lila..." class="vk-input w-full rounded-2xl px-3.5 py-2.5 text-sm resize-none"></textarea>
-                </div>
-                <button type="submit" class="w-full vk-accent-btn font-bold py-3.5 rounded-2xl active:scale-[0.98] transition text-sm">Guardar Clienta</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal: Completar Cita -->
-    <div id="complete-modal" class="sheet-backdrop fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-end justify-center" onclick="window.closeModalOnBackdrop(event, 'complete-modal')">
-        <div class="sheet-panel w-full max-w-[480px] rounded-t-[2rem] p-5 pb-8 shadow-2xl text-center space-y-4">
-            <div class="w-12 h-1.5 bg-lilac/40 rounded-full mx-auto"></div>
-            <div class="w-14 h-14 rounded-full bg-mintSoft border border-mint/40 text-mint flex items-center justify-center mx-auto text-2xl">✓</div>
-            <div>
-                <h3 class="font-display text-xl font-bold vk-accent-text">¡Cita Completada!</h3>
-                <p id="complete-modal-desc" class="text-sm text-mauve mt-1">Se ha actualizado la fecha de su próximo mantenimiento.</p>
+            <div class="row" style="margin-top:10px;justify-content:flex-end;">
+              <a class="btn btn-wa" href="${waLink(c.phone, msg)}" target="_blank" rel="noopener">WA</a>
+              <button class="btn btn-soft" onclick="toggleStatus('${a.id}')">Cambiar estado</button>
             </div>
-            <div class="flex flex-col gap-2.5">
-                <button type="button" id="complete-schedule-next-btn" class="w-full vk-accent-btn font-bold py-3 rounded-2xl text-sm active:scale-[0.98] transition">Agendar siguiente cita ahora</button>
-                <button type="button" onclick="window.closeSheet('complete-modal')" class="w-full bg-lilacLight border border-orchid/25 text-ink font-semibold py-3 rounded-2xl text-sm active:scale-[0.98] transition">Listo, cerrar</button>
-            </div>
+          </div>`;
+      }).join('') || '<div class="card">Sin citas registradas.</div>';
+
+      document.getElementById('home-list').innerHTML = apptHtml;
+      document.getElementById('agenda-list').innerHTML = apptHtml;
+
+      document.getElementById('clients-list').innerHTML = state.clients.map(c => `
+        <div class="card">
+          <strong>${c.name}</strong>
+          <div style="font-size:13px;color:var(--muted);">${c.phone || 'Sin teléfono'}</div>
+          ${c.notes ? `<div style="font-size:12px;margin-top:4px;">${c.notes}</div>` : ''}
         </div>
-    </div>
-
-    <!-- Modal: Nuevo Servicio -->
-    <div id="service-modal" class="sheet-backdrop fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-end justify-center" onclick="window.closeModalOnBackdrop(event, 'service-modal')">
-        <div class="sheet-panel w-full max-w-[480px] rounded-t-[2rem] p-5 pb-8 shadow-2xl space-y-4">
-            <div class="w-12 h-1.5 bg-lilac/40 rounded-full mx-auto"></div>
-            <div class="flex items-center justify-between">
-                <h3 class="font-display text-xl font-bold vk-accent-text">Nuevo Servicio</h3>
-                <button type="button" onclick="window.closeSheet('service-modal')" class="w-8 h-8 rounded-full bg-lilacLight border border-orchid/25 flex items-center justify-center text-ink">✕</button>
-            </div>
-            <form onsubmit="window.saveService(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-mauve mb-1">Nombre del servicio</label>
-                    <input type="text" id="srv-name" required placeholder="Ej. Soft Gel" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Precio ($)</label>
-                        <input type="number" id="srv-price" required min="0" step="0.5" placeholder="25" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-mauve mb-1">Duración (min)</label>
-                        <input type="number" id="srv-duration" required min="15" step="15" value="90" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                    </div>
-                </div>
-                <button type="submit" class="w-full vk-accent-btn font-bold py-3.5 rounded-2xl text-sm">Guardar Servicio</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal: Resetear / Datos -->
-    <div id="reset-modal" class="sheet-backdrop fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] flex items-end justify-center" onclick="window.closeModalOnBackdrop(event, 'reset-modal')">
-        <div class="sheet-panel w-full max-w-[480px] rounded-t-[2rem] p-5 pb-8 shadow-2xl space-y-3.5">
-            <div class="w-12 h-1.5 bg-lilac/40 rounded-full mx-auto"></div>
-            <h3 class="font-display text-xl font-bold vk-accent-text text-center">Gestionar Datos</h3>
-            <p class="text-xs text-mauve text-center">Borra los datos de ejemplo para empezar en blanco o recárgalos en cualquier momento.</p>
-            <button type="button" onclick="window.clearAllData()" class="w-full bg-rose-600 text-white font-bold py-3.5 rounded-2xl text-sm active:scale-[0.98] transition">Borrar todo y empezar en blanco</button>
-            <button type="button" onclick="window.loadDemoData()" class="w-full bg-lilacLight border border-orchid/30 text-lilacDeep font-bold py-3.5 rounded-2xl text-sm active:scale-[0.98] transition">Recargar datos de ejemplo</button>
-            <button type="button" onclick="window.closeSheet('reset-modal')" class="w-full text-mauve font-semibold py-2 text-sm">Cancelar</button>
-        </div>
-    </div>
-
-    <!-- Portal de Reservas para Clientas -->
-    <div id="client-portal-view" class="hidden fixed inset-0 z-[60] overflow-y-auto no-scrollbar" style="background: radial-gradient(circle at 15% 0%, rgba(181,126,220,0.22) 0%, transparent 45%), radial-gradient(circle at 90% 15%, rgba(224,145,184,0.20) 0%, transparent 45%), linear-gradient(180deg, #fcf7fa 0%, #f6eef7 55%, #f2e4f0 100%);">
-        <div class="max-w-[480px] mx-auto min-h-screen flex flex-col px-4 py-6 pb-10">
-            <div class="text-center space-y-2 mb-6">
-                <div class="w-24 h-24 rounded-full mx-auto overflow-hidden bg-white ring-glow flex items-center justify-center">
-                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo V&amp;K Nails style">
-                        <defs>
-                            <linearGradient id="portalRing" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#b57edc"/>
-                                <stop offset="50%" stop-color="#e091b8"/>
-                                <stop offset="100%" stop-color="#8e54c7"/>
-                            </linearGradient>
-                            <radialGradient id="portalBg" cx="50%" cy="40%" r="60%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#f2e4f7"/>
-                            </radialGradient>
-                        </defs>
-                        <rect width="120" height="120" fill="url(#portalBg)"/>
-                        <circle cx="60" cy="60" r="53" fill="none" stroke="url(#portalRing)" stroke-width="3.2"/>
-                        <circle cx="60" cy="60" r="48" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.95"/>
-                        <path d="M62 21 L63.5 25.5 L68 27 L63.5 28.5 L62 33 L60.5 28.5 L56 27 L60.5 25.5 Z" fill="#ffffff"/>
-                        <path d="M49 32 L50 34.8 L52.8 35.8 L50 36.8 L49 39.6 L48 36.8 L45.2 35.8 L48 34.8 Z" fill="#b57edc" opacity="0.85"/>
-                        <path d="M84 40 L84.8 42.2 L87 43 L84.8 43.8 L84 46 L83.2 43.8 L81 43 L83.2 42.2 Z" fill="#e091b8" opacity="0.9"/>
-                        <path d="M22 36 L34 72 L46 36" fill="none" stroke="url(#portalRing)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <text x="31" y="61" fill="#341f38" font-family="Playfair Display, serif" font-size="11" font-style="italic" font-weight="700">&amp;</text>
-                        <path d="M39 58 C46 54, 52 50, 56 46 M39 58 C47 64, 52 72, 58 80" fill="none" stroke="url(#portalRing)" stroke-width="4.4" stroke-linecap="round"/>
-                        <text x="74" y="75" text-anchor="middle" fill="#341f38" font-family="Playfair Display, serif" font-size="22" font-style="italic" font-weight="700">Nails</text>
-                        <text x="72" y="88" text-anchor="middle" fill="#8e54c7" font-family="Playfair Display, serif" font-size="10.5" font-style="italic" font-weight="600">style</text>
-                    </svg>
-                </div>
-                <h1 class="font-display text-3xl font-bold vk-accent-text leading-tight">V&amp;K Nails style</h1>
-                <p class="text-[11px] uppercase tracking-[0.24em] text-lilacDeep font-bold">Reserva tu cita</p>
-                <p class="text-xs text-mauve max-w-[300px] mx-auto">Elige tu servicio, el horario disponible y envíanos tu solicitud al instante ✨</p>
-            </div>
-
-            <form id="portal-booking-form" onsubmit="window.submitPortalBooking(event)" class="space-y-4 flex-1">
-                <div class="vk-card rounded-3xl p-4 space-y-3">
-                    <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full vk-accent-btn text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
-                        <h2 class="text-sm font-bold text-ink">Elige tu servicio</h2>
-                    </div>
-                    <div id="portal-services-list" class="space-y-2"></div>
-                    <input type="hidden" id="portal-service-id" required>
-                </div>
-
-                <div class="vk-card rounded-3xl p-4 space-y-3">
-                    <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full vk-accent-btn text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
-                        <h2 class="text-sm font-bold text-ink">Elige fecha y hora</h2>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-mauve mb-1">Fecha deseada</label>
-                        <input type="date" id="portal-date" onchange="window.renderPortalTimeSlots()" required class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-mauve mb-1.5">Horarios (9:00 AM a 7:00 PM)</label>
-                        <div id="portal-time-slots" class="grid grid-cols-3 gap-2"></div>
-                        <input type="hidden" id="portal-time" required>
-                    </div>
-                </div>
-
-                <div class="vk-card rounded-3xl p-4 space-y-3">
-                    <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full vk-accent-btn text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
-                        <h2 class="text-sm font-bold text-ink">Tus datos</h2>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-mauve mb-1">Nombre completo</label>
-                        <input type="text" id="portal-name" required placeholder="Ej. Valentina López" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-mauve mb-1">WhatsApp</label>
-                        <input type="tel" id="portal-phone" required placeholder="Ej. 0414-1234567" class="vk-input w-full rounded-2xl px-3.5 py-3 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-mauve mb-1">Notas / diseño deseado</label>
-                        <textarea id="portal-notes" rows="2" placeholder="Color, forma, si es primera vez o retoque..." class="vk-input w-full rounded-2xl px-3.5 py-2.5 text-sm resize-none"></textarea>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-mauve mb-1.5">Foto de referencia del diseño (opcional)</label>
-                        <input type="file" id="portal-ref-input" accept="image/*" class="hidden" onchange="window.handleRefPhotoUpload(event, 'portal')">
-                        <button type="button" id="portal-ref-dropzone" onclick="document.getElementById('portal-ref-input').click()" class="w-full rounded-2xl border border-dashed border-orchid/45 bg-lilacLight/45 hover:bg-lilacLight/80 px-4 py-4 flex flex-col items-center justify-center gap-1.5 text-center transition active:scale-[0.99]">
-                            <div class="w-10 h-10 rounded-full bg-white border border-orchid/30 text-lilacDeep flex items-center justify-center shadow-sm">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
-                            </div>
-                            <p class="text-xs font-bold text-lilacDeep">Adjuntar o tomar foto de inspiración</p>
-                            <p class="text-[10px] text-mauve">Toca aquí para elegir una imagen de tu galería</p>
-                        </button>
-                        <div id="portal-ref-preview-wrap" class="hidden mt-1 rounded-2xl border border-orchid/30 bg-white p-2.5 flex items-center gap-3 shadow-sm">
-                            <img id="portal-ref-preview-img" src="" alt="Referencia" onclick="window.openImageLightbox(this.src)" class="w-16 h-16 rounded-xl object-cover border border-orchid/30 shrink-0 cursor-pointer">
-                            <div class="flex-1 min-w-0 space-y-1.5">
-                                <p class="text-xs font-semibold text-ink truncate">Foto lista para enviar ✨</p>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" onclick="document.getElementById('portal-ref-input').click()" class="text-[11px] font-bold bg-lilacLight border border-orchid/30 text-lilacDeep px-2.5 py-1 rounded-lg active:scale-95 transition">Cambiar</button>
-                                    <button type="button" onclick="window.removeRefPhoto('portal')" class="text-[11px] font-bold bg-rose-50 border border-rose-200 text-rose-600 px-2.5 py-1 rounded-lg active:scale-95 transition">Quitar</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full vk-accent-btn font-bold py-4 rounded-2xl text-sm active:scale-[0.98] transition">Solicitar Cita</button>
-            </form>
-
-            <div id="portal-confirmation" class="hidden flex-1 flex flex-col items-center justify-center text-center space-y-4">
-                <div class="w-16 h-16 rounded-full bg-mintSoft border-2 border-mint/40 text-mint flex items-center justify-center text-3xl">✓</div>
-                <h2 class="font-display text-2xl font-bold vk-accent-text">¡Solicitud Guardada!</h2>
-                <p class="text-xs text-mauve">Tu cita quedó registrada como <strong class="text-lilacDeep">Pendiente</strong>. Envíala por WhatsApp para confirmarla.</p>
-                <div id="portal-confirm-summary" class="vk-card rounded-3xl p-4 w-full text-left space-y-2 text-xs"></div>
-                <a id="portal-confirm-wa-btn" href="#" target="_blank" rel="noopener" class="w-full bg-whatsapp text-white font-bold py-4 rounded-2xl text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-lg">
-                    Confirmar por WhatsApp
-                </a>
-                <button type="button" onclick="window.resetPortalForm()" class="w-full bg-lilacLight border border-orchid/30 text-lilacDeep font-bold py-3 rounded-2xl text-xs active:scale-[0.98] transition">Agendar otra cita</button>
-            </div>
-
-            <div class="mt-8 text-center">
-                <button type="button" onclick="window.closeClientPortal()" class="text-[11px] font-semibold text-mauve hover:text-lilacDeep underline underline-offset-4 py-2 px-4 transition">
-                    Acceso Manicurista
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Lightbox de foto de referencia -->
-    <div id="image-lightbox" class="hidden fixed inset-0 z-[120] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="window.closeImageLightbox()">
-        <button type="button" onclick="window.closeImageLightbox()" aria-label="Cerrar visor" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white border border-orchid/30 text-lilacDeep flex items-center justify-center text-lg font-bold shadow-lg active:scale-95 transition">✕</button>
-        <div class="max-w-[92vw] max-h-[86vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
-            <img id="lightbox-img" src="" alt="Diseño de referencia" class="max-w-[92vw] max-h-[78vh] rounded-2xl border-2 border-white object-contain shadow-2xl">
-            <p class="text-xs font-semibold text-white tracking-wide">V&amp;K Nails style • Foto de referencia</p>
-        </div>
-    </div>
-
-    <script>
-        (function () {
-            'use strict';
-
-            const STORAGE_KEY = 'vk_nails_style_agenda_v3';
-            const DEFAULT_SALON_PHONE = '584122118390';
-            const PORTAL_HOURS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
-
-            let state = {
-                clients: [],
-                appointments: [],
-                services: [],
-                settings: { salonPhone: DEFAULT_SALON_PHONE }
-            };
-
-            let activeTab = 'home';
-            let selectedAgendaDate = toLocalISO(new Date());
-            let clientFilter = 'all';
-            let currentClientMode = 'existing';
-            let apptRefPhotoData = '';
-            let portalRefPhotoData = '';
-
-            function toLocalISO(dateObj) {
-                const y = dateObj.getFullYear();
-                const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-                const d = String(dateObj.getDate()).padStart(2, '0');
-                return y + '-' + m + '-' + d;
-            }
-
-            function parseISO(isoStr) {
-                const parts = String(isoStr || '').split('-').map(Number);
-                return new Date(parts[0] || 2026, (parts[1] || 1) - 1, parts[2] || 1);
-            }
-
-            function addDays(isoStr, days) {
-                const dt = parseISO(isoStr);
-                dt.setDate(dt.getDate() + Number(days));
-                return toLocalISO(dt);
-            }
-
-            function diffDays(fromISO, toISO) {
-                return Math.round((parseISO(toISO) - parseISO(fromISO)) / (1000 * 60 * 60 * 24));
-            }
-
-            function formatDateShort(isoStr) {
-                if (!isoStr) return '—';
-                return parseISO(isoStr).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
-            }
-
-            function formatDateLong(isoStr) {
-                if (!isoStr) return '—';
-                return parseISO(isoStr).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-            }
-
-            function formatTime12h(timeStr) {
-                if (!timeStr) return '—';
-                const parts = String(timeStr).split(':');
-                const hRaw = Number(parts[0]);
-                const m = parts[1] !== undefined ? String(parts[1]).padStart(2, '0') : '00';
-                if (Number.isNaN(hRaw)) return String(timeStr);
-                const suffix = hRaw >= 12 ? 'PM' : 'AM';
-                const h12 = hRaw % 12 === 0 ? 12 : hRaw % 12;
-                return h12 + ':' + m + ' ' + suffix;
-            }
-
-            function formatMoney(n) {
-                const num = Number(n || 0);
-                return '$' + (Number.isInteger(num) ? num : num.toFixed(2));
-            }
-
-            function uid() {
-                return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-            }
-
-            function escapeHtml(str) {
-                return String(str || '')
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;');
-            }
-
-            function normalizePhone(phone) {
-                return String(phone || '').replace(/\D/g, '');
-            }
-
-            function getPhoneKey(phone) {
-                let digits = normalizePhone(phone);
-                if (!digits) return '';
-                if (digits.length >= 10) return digits.slice(-10);
-                if (digits.startsWith('0')) digits = digits.slice(1);
-                return digits;
-            }
-
-            function findClientByPhone(phone) {
-                const key = getPhoneKey(phone);
-                if (!key || key.length < 7) return null;
-                return state.clients.find(function (c) {
-                    return getPhoneKey(c.phone) === key;
-                }) || null;
-            }
-
-            function cleanPhoneForWA(phone) {
-                let digits = normalizePhone(phone);
-                if (!digits) return DEFAULT_SALON_PHONE;
-                if (digits.startsWith('0')) digits = '58' + digits.slice(1);
-                else if (digits.length === 10 && (digits.startsWith('4') || digits.startsWith('2'))) digits = '58' + digits;
-                return digits;
-            }
-
-            function buildWhatsAppUrl(phone, message) {
-                const num = cleanPhoneForWA(phone);
-                return 'https://wa.me/' + num + '?text=' + encodeURIComponent(message);
-            }
-
-            function showToast(msg, type) {
-                const container = document.getElementById('toast-container');
-                const el = document.createElement('div');
-                const cls = type === 'error'
-                    ? 'bg-rose-600 border border-rose-300 text-white'
-                    : type === 'info'
-                    ? 'bg-white border border-orchid/30 text-lilacDeep'
-                    : 'vk-accent-btn font-bold';
-                el.className = 'toast-item ' + cls + ' px-4 py-2.5 rounded-2xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto';
-                el.innerHTML = '<span>' + (type === 'error' ? '⚠️' : '✨') + '</span><span>' + escapeHtml(msg) + '</span>';
-                container.appendChild(el);
-                setTimeout(function () {
-                    el.style.opacity = '0';
-                    el.style.transition = 'opacity 0.25s ease';
-                    setTimeout(function () { el.remove(); }, 250);
-                }, 2600);
-            }
-
-            function createDemoState() {
-                const today = toLocalISO(new Date());
-                const tomorrow = addDays(today, 1);
-                return {
-                    services: [
-                        { id: 'srv1', name: 'Semipermanente', price: 15, duration: 60 },
-                        { id: 'srv2', name: 'Acrílico Esculpido', price: 30, duration: 120 },
-                        { id: 'srv3', name: 'Polygel', price: 28, duration: 110 },
-                        { id: 'srv4', name: 'Pedicura Spa', price: 18, duration: 60 },
-                        { id: 'srv5', name: 'Retoque / Mantenimiento', price: 20, duration: 90 }
-                    ],
-                    clients: [
-                        { id: 'c1', name: 'Valeria Mendoza', phone: '04141234567', firstVisit: addDays(today, -65), cycleDays: 21, nextRetouchDate: addDays(today, 2), notes: 'Prefiere forma almendrada, base nude y francés lila.' },
-                        { id: 'c2', name: 'Camila Rojas', phone: '04249876543', firstVisit: addDays(today, -42), cycleDays: 21, nextRetouchDate: today, notes: 'Diseños con flores 3D blancas y efecto perlado.' },
-                        { id: 'c3', name: 'Sofía Herrera', phone: '04125558899', firstVisit: addDays(today, -23), cycleDays: 21, nextRetouchDate: addDays(today, -2), notes: 'Uñas cortas cuadradas.' },
-                        { id: 'c4', name: 'Isabella Torres', phone: '04167772211', firstVisit: addDays(today, -15), cycleDays: 15, nextRetouchDate: tomorrow, notes: 'Lavanda pastel con destellos plateados.' },
-                        { id: 'c5', name: 'Gabriela Díaz', phone: '04243334455', firstVisit: today, cycleDays: 21, nextRetouchDate: addDays(today, 21), notes: 'Primera cita hoy. Rosa lechoso natural.' }
-                    ],
-                    appointments: [
-                        { id: 'a1', clientId: 'c5', serviceId: 'srv1', serviceName: 'Semipermanente', price: 15, duration: 60, date: today, time: '10:30', cycleDays: 21, status: 'Confirmada', notes: 'Rosa lechoso natural.', refPhoto: '' },
-                        { id: 'a2', clientId: 'c2', serviceId: 'srv5', serviceName: 'Retoque / Mantenimiento', price: 20, duration: 90, date: today, time: '14:00', cycleDays: 21, status: 'Pendiente', notes: 'Francés lila con flor blanca 3D.', refPhoto: '' },
-                        { id: 'a3', clientId: 'c4', serviceId: 'srv3', serviceName: 'Polygel', price: 28, duration: 110, date: tomorrow, time: '11:00', cycleDays: 21, status: 'Confirmada', notes: 'Rosa perlado iridiscente.', refPhoto: '' },
-                        { id: 'a4', clientId: 'c1', serviceId: 'srv2', serviceName: 'Acrílico Esculpido', price: 30, duration: 120, date: addDays(today, -19), time: '15:00', cycleDays: 21, status: 'Completada', notes: 'Almendradas nude con puntas lavanda.', refPhoto: '' }
-                    ],
-                    settings: { salonPhone: DEFAULT_SALON_PHONE }
-                };
-            }
-
-            function saveState() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {
-                    showToast('No se pudo guardar en este dispositivo', 'error');
-                }
-            }
-
-            function loadState() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vk_nails_style_agenda_v2');
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (parsed && Array.isArray(parsed.clients) && Array.isArray(parsed.appointments)) {
-                            state = parsed;
-                            if (!Array.isArray(state.services) || state.services.length === 0) state.services = createDemoState().services;
-                            if (!state.settings) state.settings = { salonPhone: DEFAULT_SALON_PHONE };
-                            if (!state.settings.salonPhone || !normalizePhone(state.settings.salonPhone)) {
-                                state.settings.salonPhone = DEFAULT_SALON_PHONE;
-                            }
-                            return;
-                        }
-                    }
-                } catch (e) {}
-                state = createDemoState();
-                saveState();
-            }
-
-            function getClientById(id) {
-                return state.clients.find(function (c) { return c.id === id; });
-            }
-
-            function getClientLastCompleted(clientId) {
-                return state.appointments
-                    .filter(function (a) { return a.clientId === clientId && a.status === 'Completada'; })
-                    .sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time); })[0] || null;
-            }
-
-            function getRetouchBadge(nextISO) {
-                if (!nextISO) return { text: 'Sin retoque', cls: 'bg-pearlSoft text-mauve border border-orchid/20' };
-                const diff = diffDays(toLocalISO(new Date()), nextISO);
-                if (diff < 0) return { text: 'Vencido hace ' + Math.abs(diff) + ' d.', cls: 'bg-rose-50 text-rose-600 border border-rose-200' };
-                if (diff === 0) return { text: '¡Toca hoy!', cls: 'bg-pink-50 text-pink-600 border border-rosePearl/50' };
-                if (diff <= 3) return { text: 'Retoque en ' + diff + ' d.', cls: 'bg-lilacLight text-lilacDeep border border-orchid/30' };
-                return { text: 'En ' + diff + ' días', cls: 'bg-pearlSoft text-mauve border border-orchid/20' };
-            }
-
-            function getStatusBadgeClass(status) {
-                switch (status) {
-                    case 'Confirmada': return 'bg-mintSoft text-mint border-mint/30';
-                    case 'Completada': return 'bg-lilacLight text-lilacDeep border-orchid/30';
-                    case 'Cancelada':  return 'bg-rose-50 text-rose-600 border-rose-200';
-                    default:           return 'bg-pink-50 text-pink-600 border-rosePearl/45';
-                }
-            }
-
-            function updateNotificationBannerUI() {
-                const title = document.getElementById('notif-title');
-                const desc = document.getElementById('notif-desc');
-                const btn = document.getElementById('notif-btn');
-                if (!title || !desc || !btn || !('Notification' in window)) return;
-                if (Notification.permission === 'granted') {
-                    title.textContent = 'Notificaciones activadas';
-                    desc.textContent = 'Te avisaremos de tus citas de hoy y clientas por retoque.';
-                    btn.textContent = 'Probar';
-                    btn.onclick = sendTestNotification;
-                    btn.className = 'shrink-0 bg-mint text-white text-xs font-bold px-3.5 py-2 rounded-xl active:scale-95 transition';
-                } else if (Notification.permission === 'denied') {
-                    title.textContent = 'Alertas bloqueadas';
-                    desc.textContent = 'Usa los recordatorios internos y WhatsApp directo.';
-                    btn.classList.add('hidden');
-                }
-            }
-
-            function requestBrowserNotifications() {
-                if (!('Notification' in window)) { showToast('Alertas internas activas', 'info'); return; }
-                Notification.requestPermission().then(function (perm) {
-                    updateNotificationBannerUI();
-                    if (perm === 'granted') { showToast('¡Notificaciones activadas!'); sendTestNotification(); }
-                    else showToast('Usaremos alertas internas en la app', 'info');
-                }).catch(function () { showToast('Usaremos alertas internas en la app', 'info'); });
-            }
-
-            function sendTestNotification() {
-                const todayISO = toLocalISO(new Date());
-                const count = state.appointments.filter(function (a) { return a.date === todayISO && a.status !== 'Cancelada'; }).length;
-                const body = count > 0 ? 'Tienes ' + count + ' cita(s) hoy en V&K Nails style.' : 'No tienes citas pendientes hoy.';
-                try { new Notification('V&K Nails style', { body: body }); showToast('Notificación enviada'); }
-                catch (e) { showToast(body, 'info'); }
-            }
-
-            function openNotificationBannerOrAlert() {
-                switchTab('home');
-                const banner = document.getElementById('notif-banner');
-                if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                showToast('Aquí tienes tus alertas de hoy', 'info');
-            }
-
-            function switchTab(tab) {
-                activeTab = tab;
-                ['home', 'agenda', 'clients', 'control'].forEach(function (t) {
-                    document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
-                    const navBtn = document.getElementById('nav-' + t);
-                    if (t === tab) { navBtn.classList.remove('text-mauve/75'); navBtn.classList.add('text-lilacDeep', 'font-bold'); }
-                    else { navBtn.classList.remove('text-lilacDeep', 'font-bold'); navBtn.classList.add('text-mauve/75'); }
-                });
-                renderAll();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            function openSheet(id) {
-                document.getElementById(id).classList.add('open');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeSheet(id) {
-                document.getElementById(id).classList.remove('open');
-                document.body.style.overflow = '';
-            }
-
-            function closeModalOnBackdrop(e, id) {
-                if (e.target && e.target.id === id) closeSheet(id);
-            }
-
-            function compressImageToDataUrl(file, maxWidth, quality, callback) {
-                const reader = new FileReader();
-                reader.onload = function (ev) {
-                    const img = new Image();
-                    img.onload = function () {
-                        const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
-                        const canvas = document.createElement('canvas');
-                        canvas.width = Math.max(1, Math.round(img.width * scale));
-                        canvas.height = Math.max(1, Math.round(img.height * scale));
-                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                        try { callback(canvas.toDataURL('image/jpeg', quality)); }
-                        catch (e) { showToast('No se pudo procesar la imagen', 'error'); }
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-
-            function setRefPhotoUI(target, dataUrl) {
-                if (target === 'portal') portalRefPhotoData = dataUrl || '';
-                else apptRefPhotoData = dataUrl || '';
-                const dropzone = document.getElementById(target + '-ref-dropzone');
-                const wrap = document.getElementById(target + '-ref-preview-wrap');
-                const img = document.getElementById(target + '-ref-preview-img');
-                if (!dropzone || !wrap || !img) return;
-                if (dataUrl) { img.src = dataUrl; dropzone.classList.add('hidden'); wrap.classList.remove('hidden'); }
-                else { img.src = ''; dropzone.classList.remove('hidden'); wrap.classList.add('hidden'); }
-            }
-
-            function handleRefPhotoUpload(event, target) {
-                const file = event.target.files && event.target.files[0];
-                if (!file) return;
-                compressImageToDataUrl(file, 720, 0.72, function (dataUrl) {
-                    setRefPhotoUI(target, dataUrl);
-                    showToast('Foto de referencia cargada');
-                });
-                event.target.value = '';
-            }
-
-            function removeRefPhoto(target) { setRefPhotoUI(target, ''); }
-
-            function openImageLightbox(src) {
-                if (!src) return;
-                document.getElementById('lightbox-img').src = src;
-                document.getElementById('image-lightbox').classList.remove('hidden');
-            }
-
-            function closeImageLightbox() {
-                document.getElementById('image-lightbox').classList.add('hidden');
-                document.getElementById('lightbox-img').src = '';
-            }
-
-            function renderHome() {
-                const now = new Date();
-                const todayISO = toLocalISO(now);
-                const tomorrowISO = addDays(todayISO, 1);
-                document.getElementById('header-date').textContent = formatDateLong(todayISO);
-                document.getElementById('home-greeting').textContent = now.getHours() < 12 ? '¡Buenos días!' : now.getHours() < 19 ? '¡Buenas tardes!' : '¡Buenas noches!';
-
-                const todayAppts = state.appointments.filter(function (a) { return a.date === todayISO && a.status !== 'Cancelada'; }).sort(function (a, b) { return a.time.localeCompare(b.time); });
-                const tomorrowAppts = state.appointments.filter(function (a) { return a.date === tomorrowISO && a.status !== 'Cancelada'; }).sort(function (a, b) { return a.time.localeCompare(b.time); });
-                const upcoming = todayAppts.concat(tomorrowAppts);
-
-                const retouchClients = state.clients.filter(function (c) { return c.nextRetouchDate && diffDays(todayISO, c.nextRetouchDate) <= 3; }).sort(function (a, b) { return a.nextRetouchDate.localeCompare(b.nextRetouchDate); });
-                const monthIncome = state.appointments.filter(function (a) { return a.status === 'Completada' && a.date.startsWith(todayISO.slice(0, 7)); }).reduce(function (s, a) { return s + Number(a.price || 0); }, 0);
-
-                document.getElementById('stat-today-count').textContent = String(todayAppts.length);
-                document.getElementById('stat-retouch-count').textContent = String(retouchClients.length);
-                document.getElementById('stat-month-income').textContent = formatMoney(monthIncome);
-                document.getElementById('home-summary-text').textContent = 'Hoy tienes ' + todayAppts.length + ' cita' + (todayAppts.length === 1 ? '' : 's') + ' y ' + retouchClients.length + ' clienta' + (retouchClients.length === 1 ? '' : 's') + ' cerca de retoque.';
-                document.getElementById('bell-badge').classList.toggle('hidden', upcoming.length === 0 && retouchClients.length === 0);
-
-                const upcomingEl = document.getElementById('home-upcoming-list');
-                upcomingEl.innerHTML = upcoming.length === 0
-                    ? '<div class="vk-card rounded-2xl p-5 text-center text-sm text-mauve">No hay citas para hoy ni mañana. Toca <strong class="text-lilacDeep">+</strong> para agendar.</div>'
-                    : upcoming.map(function (a) {
-                        const c = getClientById(a.clientId);
-                        const isToday = a.date === todayISO;
-                        const timeLabel = formatTime12h(a.time);
-                        const msg = 'Hola ' + (c ? c.name.split(' ')[0] : '') + ' ✨, te recuerdo tu cita de ' + a.serviceName + ' en V&K Nails style ' + (isToday ? 'HOY' : 'MAÑANA') + ' (' + formatDateShort(a.date) + ') a las ' + timeLabel + '. ¡Te espero! 💅';
-                        const waUrl = c ? buildWhatsAppUrl(c.phone, msg) : '#';
-                        return `
-                            <div class="vk-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="shrink-0 w-16 text-center rounded-xl py-1.5 px-1 ${isToday ? 'vk-accent-btn font-bold' : 'bg-lilacLight border border-orchid/25 text-lilacDeep'}">
-                                        <div class="text-[10px] font-bold uppercase">${isToday ? 'Hoy' : 'Mañ.'}</div>
-                                        <div class="text-[11px] font-bold leading-tight">${escapeHtml(timeLabel)}</div>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="text-sm font-bold text-ink truncate">${escapeHtml(c ? c.name : 'Clienta eliminada')}</p>
-                                        <p class="text-xs text-mauve truncate">${escapeHtml(a.serviceName)} • <span class="text-lilacDeep font-bold">${formatMoney(a.price)}</span></p>
-                                        <div class="flex items-center gap-1.5 mt-1">
-                                            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${getStatusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
-                                            ${a.refPhoto ? `<button type="button" onclick="window.openImageLightbox('${a.refPhoto}')" class="w-6 h-6 rounded-lg overflow-hidden border border-orchid/40 shrink-0"><img src="${a.refPhoto}" alt="Ref" class="w-full h-full object-cover"></button>` : ''}
-                                        </div>
-                                    </div>
-                                </div>
-                                ${c ? `<a href="${waUrl}" target="_blank" rel="noopener" class="shrink-0 w-10 h-10 rounded-full bg-whatsapp/15 border border-whatsapp/35 text-whatsapp flex items-center justify-center active:scale-90 transition">WA</a>` : ''}
-                            </div>`;
-                    }).join('');
-
-                const retouchEl = document.getElementById('home-retouch-list');
-                retouchEl.innerHTML = retouchClients.length === 0
-                    ? '<div class="vk-card rounded-2xl p-5 text-center text-sm text-mauve">Todas tus clientas están al día con su mantenimiento.</div>'
-                    : retouchClients.map(function (c) {
-                        const badge = getRetouchBadge(c.nextRetouchDate);
-                        const msg = 'Hola ' + c.name.split(' ')[0] + ' ✨, te escribimos de V&K Nails style. Ya se acerca tu fecha de retoque (' + formatDateShort(c.nextRetouchDate) + '). ¿Te reservo un espacio? 💅';
-                        return `
-                            <div class="vk-card rounded-2xl p-3.5 flex items-center justify-between gap-2.5">
-                                <div class="min-w-0 flex-1 cursor-pointer" onclick="window.openClientDetail('${c.id}')">
-                                    <p class="text-sm font-bold text-ink truncate">${escapeHtml(c.name)}</p>
-                                    <div class="flex items-center gap-2 mt-1 flex-wrap">
-                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badge.cls}">${badge.text}</span>
-                                        <span class="text-[11px] text-mauve">Fecha: ${formatDateShort(c.nextRetouchDate)}</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="${buildWhatsAppUrl(c.phone, msg)}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-whatsapp/15 border border-whatsapp/35 text-whatsapp flex items-center justify-center text-[11px] font-bold">WA</a>
-                                    <button type="button" onclick="window.openAppointmentModal(null, '${c.id}')" class="text-[11px] font-bold bg-lilacLight border border-orchid/30 text-lilacDeep px-2.5 py-2 rounded-xl">Agendar</button>
-                                </div>
-                            </div>`;
-                    }).join('');
-            }
-
-            function renderAgenda() {
-                document.getElementById('agenda-date-picker').value = selectedAgendaDate;
-                document.getElementById('agenda-selected-label').textContent = formatDateLong(selectedAgendaDate);
-                const base = parseISO(selectedAgendaDate);
-                const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-                const todayISO = toLocalISO(new Date());
-                let stripHtml = '';
-                for (let i = -2; i <= 4; i++) {
-                    const d = new Date(base); d.setDate(base.getDate() + i);
-                    const iso = toLocalISO(d);
-                    const isSelected = iso === selectedAgendaDate;
-                    const count = state.appointments.filter(function (a) { return a.date === iso && a.status !== 'Cancelada'; }).length;
-                    stripHtml += `<button type="button" onclick="window.onAgendaDateChange('${iso}')" class="shrink-0 w-12 py-2.5 rounded-2xl flex flex-col items-center gap-1 ${isSelected ? 'vk-accent-btn font-bold' : 'bg-white text-ink border border-orchid/20'}"><span class="text-[10px] ${isSelected ? 'text-white/90' : 'text-mauve'}">${dayNames[d.getDay()]}</span><span class="text-sm font-bold">${d.getDate()}</span><span class="w-1.5 h-1.5 rounded-full ${count > 0 ? (isSelected ? 'bg-white' : 'bg-lilac') : (iso === todayISO ? 'bg-rosePearl' : 'bg-transparent')}"></span></button>`;
-                }
-                document.getElementById('week-strip').innerHTML = stripHtml;
-
-                const dayAppts = state.appointments.filter(function (a) { return a.date === selectedAgendaDate; }).sort(function (a, b) { return a.time.localeCompare(b.time); });
-                document.getElementById('agenda-day-count').textContent = dayAppts.length + ' cita' + (dayAppts.length === 1 ? '' : 's');
-                const listEl = document.getElementById('agenda-list');
-                if (dayAppts.length === 0) {
-                    listEl.innerHTML = `<div class="vk-card rounded-3xl p-8 text-center space-y-3"><p class="text-3xl">💅</p><p class="text-sm font-bold text-ink">Sin citas para este día</p><button type="button" onclick="window.openAppointmentModal(null, null, '${selectedAgendaDate}')" class="inline-block vk-accent-btn text-xs font-bold px-4 py-2.5 rounded-xl">+ Agendar en esta fecha</button></div>`;
-                    return;
-                }
-                listEl.innerHTML = dayAppts.map(function (a) {
-                    const c = getClientById(a.clientId);
-                    const timeLabel = formatTime12h(a.time);
-                    const msg = 'Hola ' + (c ? c.name.split(' ')[0] : '') + ' ✨, te confirmo tu cita de ' + a.serviceName + ' en V&K Nails style el ' + formatDateLong(a.date) + ' a las ' + timeLabel + '. ¡Te espero! 💅';
-                    return `
-                        <div class="vk-card rounded-3xl p-4 space-y-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="flex items-start gap-3 min-w-0">
-                                    <div class="bg-lilacLight border border-orchid/25 text-lilacDeep rounded-2xl px-2.5 py-2 text-center shrink-0 min-w-[74px]">
-                                        <p class="text-xs font-bold leading-none">${escapeHtml(timeLabel)}</p>
-                                        <p class="text-[10px] text-mauve mt-1">${a.duration || 60} min</p>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="font-bold text-ink text-sm truncate">${escapeHtml(c ? c.name : 'Clienta eliminada')}</p>
-                                        <p class="text-xs text-mauve">${escapeHtml(a.serviceName)} • <strong class="text-lilacDeep">${formatMoney(a.price)}</strong></p>
-                                        ${a.notes ? `<p class="text-[11px] text-mauve mt-1 bg-pearlSoft px-2 py-1 rounded-lg">${escapeHtml(a.notes)}</p>` : ''}
-                                        ${a.refPhoto ? `<button type="button" onclick="window.openImageLightbox('${a.refPhoto}')" class="mt-2 flex items-center gap-2 bg-pearlSoft border border-orchid/25 rounded-xl p-1.5 pr-2.5"><img src="${a.refPhoto}" alt="Referencia" class="w-10 h-10 rounded-lg object-cover"><span class="text-[10px] font-bold text-lilacDeep">Ver diseño</span></button>` : ''}
-                                    </div>
-                                </div>
-                                <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full border ${getStatusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 pt-2 border-t border-orchid/15 overflow-x-auto no-scrollbar">
-                                ${a.status !== 'Confirmada' && a.status !== 'Completada' ? `<button type="button" onclick="window.changeApptStatus('${a.id}', 'Confirmada')" class="shrink-0 text-[11px] font-bold bg-mintSoft border border-mint/25 text-mint px-3 py-1.5 rounded-xl">Confirmar</button>` : ''}
-                                ${a.status !== 'Completada' ? `<button type="button" onclick="window.completeAppointment('${a.id}')" class="shrink-0 text-[11px] font-bold vk-accent-btn px-3 py-1.5 rounded-xl">✓ Completar</button>` : ''}
-                                ${c ? `<a href="${buildWhatsAppUrl(c.phone, msg)}" target="_blank" rel="noopener" class="shrink-0 text-[11px] font-bold bg-whatsapp/15 border border-whatsapp/35 text-whatsapp px-3 py-1.5 rounded-xl">WhatsApp</a>` : ''}
-                                <button type="button" onclick="window.openAppointmentModal('${a.id}')" class="shrink-0 text-[11px] font-semibold bg-lilacLight border border-orchid/25 text-ink px-3 py-1.5 rounded-xl">Editar</button>
-                                <button type="button" onclick="window.deleteAppointment('${a.id}')" class="shrink-0 text-[11px] font-semibold bg-rose-50 border border-rose-200 text-rose-600 px-2.5 py-1.5 rounded-xl">Borrar</button>
-                            </div>
-                        </div>`;
-                }).join('');
-            }
-
-            function onAgendaDateChange(iso) { if (iso) { selectedAgendaDate = iso; renderAgenda(); } }
-            function selectToday() { selectedAgendaDate = toLocalISO(new Date()); renderAgenda(); }
-
-            function setClientFilter(f) {
-                clientFilter = f;
-                document.querySelectorAll('.filter-chip').forEach(function (btn) { btn.className = 'filter-chip shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-mauve border border-orchid/25'; });
-                document.getElementById('filter-' + f).className = 'filter-chip shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full vk-accent-btn';
-                renderClients();
-            }
-
-            function renderClients() {
-                const q = (document.getElementById('client-search').value || '').toLowerCase().trim();
-                const today = toLocalISO(new Date());
-                const list = state.clients.filter(function (c) {
-                    const match = c.name.toLowerCase().includes(q) || String(c.phone || '').toLowerCase().includes(q);
-                    if (!match) return false;
-                    if (clientFilter === 'retouch') return c.nextRetouchDate && diffDays(today, c.nextRetouchDate) <= 3;
-                    if (clientFilter === 'overdue') return c.nextRetouchDate && diffDays(today, c.nextRetouchDate) < 0;
-                    return true;
-                }).sort(function (a, b) { return (a.nextRetouchDate || '9999').localeCompare(b.nextRetouchDate || '9999'); });
-                const el = document.getElementById('clients-list');
-                if (list.length === 0) { el.innerHTML = '<div class="vk-card rounded-3xl p-8 text-center text-sm text-mauve">No se encontraron clientas.</div>'; return; }
-                el.innerHTML = list.map(function (c) {
-                    const last = getClientLastCompleted(c.id);
-                    const badge = getRetouchBadge(c.nextRetouchDate);
-                    return `
-                        <div onclick="window.openClientDetail('${c.id}')" class="vk-card rounded-2xl p-4 cursor-pointer space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-11 h-11 rounded-full bg-lilacLight border border-orchid/30 text-lilacDeep font-display font-bold text-lg flex items-center justify-center shrink-0">${escapeHtml(c.name.charAt(0).toUpperCase())}</div>
-                                    <div class="min-w-0"><p class="font-bold text-ink text-sm truncate">${escapeHtml(c.name)}</p><p class="text-xs text-mauve">${escapeHtml(c.phone || 'Sin teléfono')}</p></div>
-                                </div>
-                                <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full ${badge.cls}">${badge.text}</span>
-                            </div>
-                            <div class="grid grid-cols-3 gap-2 text-[11px] bg-pearlSoft rounded-xl p-2.5 border border-orchid/15">
-                                <div><p class="text-mauve/75">1ra cita</p><p class="font-bold text-ink">${formatDateShort(c.firstVisit)}</p></div>
-                                <div><p class="text-mauve/75">Última</p><p class="font-bold text-ink">${last ? formatDateShort(last.date) : '—'}</p></div>
-                                <div><p class="text-mauve/75">Próx. retoque</p><p class="font-bold text-lilacDeep">${formatDateShort(c.nextRetouchDate)}</p></div>
-                            </div>
-                        </div>`;
-                }).join('');
-            }
-
-            function openClientDetail(clientId) {
-                const c = getClientById(clientId);
-                if (!c) return;
-                const history = state.appointments.filter(function (a) { return a.clientId === c.id; }).sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time); });
-                const badge = getRetouchBadge(c.nextRetouchDate);
-                const waUrl = buildWhatsAppUrl(c.phone, 'Hola ' + c.name.split(' ')[0] + ' ✨, te escribimos de V&K Nails style para tu próxima cita. 💅');
-                document.getElementById('client-detail-content').innerHTML = `
-                    <div class="flex items-start justify-between gap-3 mb-4">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-14 h-14 rounded-full vk-accent-btn font-display font-bold text-2xl flex items-center justify-center shrink-0">${escapeHtml(c.name.charAt(0).toUpperCase())}</div>
-                            <div class="min-w-0"><h3 class="font-display text-xl font-bold text-ink truncate">${escapeHtml(c.name)}</h3><p class="text-xs text-mauve">${escapeHtml(c.phone || 'Sin teléfono')}</p><span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${badge.cls}">${badge.text}</span></div>
-                        </div>
-                        <button type="button" onclick="window.closeSheet('client-detail-modal')" class="w-8 h-8 rounded-full bg-lilacLight border border-orchid/25 flex items-center justify-center text-ink">✕</button>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 mb-4">
-                        <a href="${waUrl}" target="_blank" rel="noopener" class="bg-whatsapp text-white text-xs font-bold py-3 rounded-2xl flex items-center justify-center">WhatsApp Directo</a>
-                        <button type="button" onclick="window.closeSheet('client-detail-modal'); window.openAppointmentModal(null, '${c.id}')" class="vk-accent-btn text-xs font-bold py-3 rounded-2xl">+ Agendar cita</button>
-                    </div>
-                    <div class="vk-card rounded-2xl p-3.5 mb-4">
-                        <div class="flex items-center justify-between mb-1"><p class="text-xs font-bold text-ink">Notas técnicas</p><button type="button" onclick="window.closeSheet('client-detail-modal'); window.openClientFormModal('${c.id}')" class="text-[11px] font-bold text-lilacDeep">Editar ficha</button></div>
-                        <p class="text-xs text-mauve">${escapeHtml(c.notes || 'Sin notas registradas.')}</p>
-                    </div>
-                    <div class="space-y-2">
-                        ${history.map(function (h) {
-                            return `<div class="vk-card rounded-2xl p-3 flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0">${h.refPhoto ? `<img src="${h.refPhoto}" onclick="window.openImageLightbox('${h.refPhoto}')" class="w-10 h-10 rounded-xl object-cover cursor-pointer">` : ''}<div class="min-w-0"><p class="text-xs font-bold text-ink truncate">${escapeHtml(h.serviceName)}</p><p class="text-[11px] text-mauve">${formatDateShort(h.date)} • ${escapeHtml(formatTime12h(h.time))}</p></div></div><span class="text-xs font-bold text-lilacDeep">${formatMoney(h.price)}</span></div>`;
-                        }).join('')}
-                    </div>`;
-                openSheet('client-detail-modal');
-            }
-
-            function openClientFormModal(clientId) {
-                const c = clientId ? getClientById(clientId) : null;
-                document.getElementById('client-form-title').textContent = c ? 'Editar Ficha' : 'Nueva Clienta';
-                document.getElementById('cf-id').value = c ? c.id : '';
-                document.getElementById('cf-name').value = c ? c.name : '';
-                document.getElementById('cf-phone').value = c ? c.phone : '';
-                document.getElementById('cf-first-visit').value = c ? (c.firstVisit || toLocalISO(new Date())) : toLocalISO(new Date());
-                document.getElementById('cf-cycle').value = c ? (c.cycleDays || 21) : 21;
-                document.getElementById('cf-notes').value = c ? (c.notes || '') : '';
-                openSheet('client-form-modal');
-            }
-
-            function saveClientForm(e) {
-                e.preventDefault();
-                const id = document.getElementById('cf-id').value;
-                const name = document.getElementById('cf-name').value.trim();
-                const phone = document.getElementById('cf-phone').value.trim();
-                const firstVisit = document.getElementById('cf-first-visit').value || toLocalISO(new Date());
-                const cycleDays = Number(document.getElementById('cf-cycle').value) || 21;
-                const notes = document.getElementById('cf-notes').value.trim();
-                if (id) {
-                    const c = getClientById(id);
-                    if (c) { c.name = name; c.phone = phone; c.firstVisit = firstVisit; c.cycleDays = cycleDays; c.notes = notes; const last = getClientLastCompleted(c.id); c.nextRetouchDate = addDays(last ? last.date : firstVisit, cycleDays); }
-                    showToast('Ficha actualizada');
-                } else {
-                    state.clients.push({ id: uid(), name: name, phone: phone, firstVisit: firstVisit, cycleDays: cycleDays, nextRetouchDate: addDays(firstVisit, cycleDays), notes: notes });
-                    showToast('Clienta guardada');
-                }
-                saveState(); closeSheet('client-form-modal'); renderAll();
-            }
-
-            function getDuplicateGroups() {
-                const map = {};
-                state.clients.forEach(function (c) {
-                    const key = getPhoneKey(c.phone);
-                    if (!key || key.length < 7) return;
-                    if (!map[key]) map[key] = [];
-                    map[key].push(c);
-                });
-                return Object.values(map).filter(function (g) { return g.length > 1; });
-            }
-
-            function updateDuplicateClientsUI() {
-                const statusEl = document.getElementById('duplicate-status');
-                const btnEl = document.getElementById('unify-duplicates-btn');
-                if (!statusEl || !btnEl) return;
-                const groups = getDuplicateGroups();
-                if (groups.length === 0) {
-                    statusEl.textContent = '✅ Sin perfiles duplicados';
-                    statusEl.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-mintSoft border border-mint/25 text-mint';
-                    btnEl.classList.add('hidden');
-                } else {
-                    const extra = groups.reduce(function (acc, g) { return acc + (g.length - 1); }, 0);
-                    statusEl.textContent = '⚠️ Se detectaron ' + extra + ' perfil(es) duplicado(s).';
-                    statusEl.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-pink-50 border border-rosePearl/45 text-pink-700';
-                    btnEl.classList.remove('hidden');
-                }
-            }
-
-            function unifyDuplicateClients() {
-                const groups = getDuplicateGroups();
-                if (groups.length === 0) { showToast('No hay duplicados', 'info'); return; }
-                let merged = 0;
-                groups.forEach(function (group) {
-                    group.sort(function (a, b) { return String(a.firstVisit || '9999').localeCompare(String(b.firstVisit || '9999')); });
-                    const primary = group[0];
-                    group.slice(1).forEach(function (dup) {
-                        if (dup.firstVisit && (!primary.firstVisit || dup.firstVisit < primary.firstVisit)) primary.firstVisit = dup.firstVisit;
-                        if (dup.notes && dup.notes.trim()) {
-                            const p = (primary.notes || '').trim();
-                            if (!p) primary.notes = dup.notes.trim();
-                            else if (!p.toLowerCase().includes(dup.notes.trim().toLowerCase())) primary.notes = p + ' | ' + dup.notes.trim();
-                        }
-                        state.appointments.forEach(function (a) { if (a.clientId === dup.id) a.clientId = primary.id; });
-                        state.clients = state.clients.filter(function (c) { return c.id !== dup.id; });
-                        merged++;
-                    });
-                });
-                saveState(); renderAll(); showToast('Se fusionaron ' + merged + ' perfil(es)');
-            }
-
-            function renderControl() {
-                const today = toLocalISO(new Date());
-                const completed = state.appointments.filter(function (a) { return a.status === 'Completada'; });
-                document.getElementById('fin-today').textContent = formatMoney(completed.filter(function (a) { return a.date === today; }).reduce(function (s, a) { return s + Number(a.price || 0); }, 0));
-                document.getElementById('fin-week').textContent = formatMoney(completed.filter(function (a) { return a.date >= addDays(today, -6) && a.date <= today; }).reduce(function (s, a) { return s + Number(a.price || 0); }, 0));
-                document.getElementById('fin-month').textContent = formatMoney(completed.filter(function (a) { return a.date.startsWith(today.slice(0, 7)); }).reduce(function (s, a) { return s + Number(a.price || 0); }, 0));
-                document.getElementById('fin-services').textContent = String(completed.length);
-                document.getElementById('setting-salon-phone').value = (state.settings && state.settings.salonPhone) || DEFAULT_SALON_PHONE;
-                document.getElementById('services-list').innerHTML = state.services.map(function (s) {
-                    return `<div class="py-2.5 flex items-center justify-between gap-2"><div><p class="text-sm font-semibold text-ink">${escapeHtml(s.name)}</p><p class="text-[11px] text-mauve">${s.duration} min</p></div><div class="flex items-center gap-3"><span class="text-sm font-bold text-lilacDeep">${formatMoney(s.price)}</span><button type="button" onclick="window.deleteService('${s.id}')" class="text-xs text-rose-500 font-semibold px-2 py-1">Quitar</button></div></div>`;
-                }).join('');
-                updateDuplicateClientsUI();
-            }
-
-            function saveSalonSettings() {
-                const rawPhone = document.getElementById('setting-salon-phone').value.trim();
-                const normalized = cleanPhoneForWA(rawPhone || DEFAULT_SALON_PHONE);
-                document.getElementById('setting-salon-phone').value = normalized;
-                state.settings = { salonPhone: normalized };
-                saveState();
-                showToast('WhatsApp del salón guardado (' + normalized + ')');
-            }
-
-            function copyBookingLink() {
-                const base = window.location.href.split('?')[0];
-                const url = base + '?vista=clienta';
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(url).then(function () { showToast('Enlace copiado'); }).catch(function () { showToast(url, 'info'); });
-                } else { showToast(url, 'info'); }
-            }
-
-            function openServiceModal() { document.getElementById('srv-name').value = ''; document.getElementById('srv-price').value = ''; document.getElementById('srv-duration').value = '90'; openSheet('service-modal'); }
-            function saveService(e) {
-                e.preventDefault();
-                state.services.push({ id: uid(), name: document.getElementById('srv-name').value.trim(), price: Number(document.getElementById('srv-price').value), duration: Number(document.getElementById('srv-duration').value) || 60 });
-                saveState(); closeSheet('service-modal'); renderAll(); showToast('Servicio añadido');
-            }
-            function deleteService(id) {
-                if (state.services.length <= 1) { showToast('Debe quedar al menos 1 servicio', 'error'); return; }
-                state.services = state.services.filter(function (s) { return s.id !== id; });
-                saveState(); renderAll(); showToast('Servicio eliminado');
-            }
-
-            function setClientMode(mode) {
-                currentClientMode = mode;
-                const exBtn = document.getElementById('mode-existing-btn');
-                const newBtn = document.getElementById('mode-new-btn');
-                if (mode === 'existing') {
-                    exBtn.className = 'py-2 text-xs font-bold rounded-xl vk-accent-btn transition';
-                    newBtn.className = 'py-2 text-xs font-bold rounded-xl text-mauve transition';
-                    document.getElementById('existing-client-wrap').classList.remove('hidden');
-                    document.getElementById('new-client-wrap').classList.add('hidden');
-                } else {
-                    newBtn.className = 'py-2 text-xs font-bold rounded-xl vk-accent-btn transition';
-                    exBtn.className = 'py-2 text-xs font-bold rounded-xl text-mauve transition';
-                    document.getElementById('new-client-wrap').classList.remove('hidden');
-                    document.getElementById('existing-client-wrap').classList.add('hidden');
-                    checkNewClientPhoneMatch();
-                }
-            }
-
-            function checkNewClientPhoneMatch() {
-                const phone = document.getElementById('new-client-phone').value;
-                const warn = document.getElementById('phone-match-warning');
-                const text = document.getElementById('phone-match-text');
-                const btn = document.getElementById('phone-match-btn');
-                const match = findClientByPhone(phone);
-                if (match && currentClientMode === 'new') {
-                    text.textContent = '📱 Ya existe ficha: ' + match.name;
-                    btn.onclick = function () { setClientMode('existing'); document.getElementById('appt-client-select').value = match.id; warn.classList.add('hidden'); showToast('Ficha seleccionada: ' + match.name, 'info'); };
-                    warn.classList.remove('hidden');
-                } else { warn.classList.add('hidden'); }
-            }
-
-            function setApptCycle(days) {
-                document.getElementById('appt-cycle').value = String(days);
-                document.querySelectorAll('.cycle-chip').forEach(function (btn) {
-                    const active = Number(btn.getAttribute('data-cycle')) === Number(days);
-                    btn.className = active ? 'cycle-chip py-2 rounded-xl text-xs font-bold vk-accent-btn' : 'cycle-chip py-2 rounded-xl text-xs font-bold bg-white border border-orchid/25 text-ink';
-                });
-                updateRetouchPreview();
-            }
-
-            function updateRetouchPreview() {
-                const days = Number(document.getElementById('appt-cycle').value);
-                const date = document.getElementById('appt-date').value;
-                const el = document.getElementById('retouch-preview');
-                el.textContent = (days > 0 && date) ? 'Próximo retoque estimado: ' + formatDateLong(addDays(date, days)) : 'Sin retoque automático.';
-            }
-
-            function checkScheduleConflict() {
-                const date = document.getElementById('appt-date').value;
-                const time = document.getElementById('appt-time').value;
-                const apptId = document.getElementById('appt-id').value;
-                const warn = document.getElementById('conflict-warning');
-                const conflict = state.appointments.find(function (a) { return a.id !== apptId && a.date === date && a.time === time && a.status !== 'Cancelada'; });
-                if (conflict) {
-                    const c = getClientById(conflict.clientId);
-                    warn.textContent = '⚠️ Choque de horario con ' + (c ? c.name : 'otra clienta') + ' a las ' + formatTime12h(time) + '.';
-                    warn.classList.remove('hidden');
-                } else { warn.classList.add('hidden'); }
-            }
-
-            function onServiceSelectChange() {
-                const srv = state.services.find(function (s) { return s.id === document.getElementById('appt-service').value; });
-                if (srv) document.getElementById('appt-price').value = srv.price;
-            }
-
-            function openAppointmentModal(apptId, prefillClientId, prefillDate) {
-                const clientSelect = document.getElementById('appt-client-select');
-                clientSelect.innerHTML = state.clients.map(function (c) { return '<option value="' + c.id + '">' + escapeHtml(c.name) + ' (' + escapeHtml(c.phone) + ')</option>'; }).join('');
-                const serviceSelect = document.getElementById('appt-service');
-                serviceSelect.innerHTML = state.services.map(function (s) { return '<option value="' + s.id + '">' + escapeHtml(s.name) + ' - ' + formatMoney(s.price) + '</option>'; }).join('');
-                document.getElementById('new-client-name').value = '';
-                document.getElementById('new-client-phone').value = '';
-                document.getElementById('phone-match-warning').classList.add('hidden');
-
-                if (apptId) {
-                    const a = state.appointments.find(function (x) { return x.id === apptId; });
-                    if (!a) return;
-                    document.getElementById('appt-modal-title').textContent = 'Editar Cita';
-                    document.getElementById('appt-id').value = a.id;
-                    setClientMode('existing');
-                    clientSelect.value = a.clientId;
-                    serviceSelect.value = a.serviceId || state.services[0].id;
-                    document.getElementById('appt-price').value = a.price;
-                    document.getElementById('appt-date').value = a.date;
-                    document.getElementById('appt-time').value = a.time;
-                    document.getElementById('appt-status').value = a.status;
-                    document.getElementById('appt-notes').value = a.notes || '';
-                    setRefPhotoUI('appt', a.refPhoto || '');
-                    setApptCycle(a.cycleDays !== undefined ? a.cycleDays : 21);
-                } else {
-                    document.getElementById('appt-modal-title').textContent = 'Nueva Cita';
-                    document.getElementById('appt-id').value = '';
-                    if (state.clients.length === 0) setClientMode('new');
-                    else { setClientMode('existing'); if (prefillClientId) clientSelect.value = prefillClientId; }
-                    const firstSrv = state.services[0];
-                    serviceSelect.value = firstSrv.id;
-                    document.getElementById('appt-price').value = firstSrv.price;
-                    document.getElementById('appt-date').value = prefillDate || selectedAgendaDate || toLocalISO(new Date());
-                    document.getElementById('appt-time').value = '10:00';
-                    document.getElementById('appt-status').value = 'Pendiente';
-                    document.getElementById('appt-notes').value = '';
-                    setRefPhotoUI('appt', '');
-                    setApptCycle(21);
-                }
-                checkScheduleConflict();
-                openSheet('appt-modal');
-            }
-
-            function saveAppointment(e) {
-                e.preventDefault();
-                const apptId = document.getElementById('appt-id').value;
-                let clientId = document.getElementById('appt-client-select').value;
-                const date = document.getElementById('appt-date').value;
-                const time = document.getElementById('appt-time').value;
-                const cycleDays = Number(document.getElementById('appt-cycle').value);
-
-                if (currentClientMode === 'new') {
-                    const name = document.getElementById('new-client-name').value.trim();
-                    const phone = document.getElementById('new-client-phone').value.trim();
-                    if (!name) { showToast('Escribe el nombre de la clienta', 'error'); return; }
-                    const existingMatch = findClientByPhone(phone);
-                    if (existingMatch) {
-                        clientId = existingMatch.id;
-                        showToast('Vinculada a la ficha de ' + existingMatch.name, 'info');
-                    } else {
-                        const newClient = { id: uid(), name: name, phone: phone, firstVisit: date, cycleDays: cycleDays > 0 ? cycleDays : 21, nextRetouchDate: cycleDays > 0 ? addDays(date, cycleDays) : '', notes: '' };
-                        state.clients.push(newClient);
-                        clientId = newClient.id;
-                    }
-                }
-
-                const srv = state.services.find(function (s) { return s.id === document.getElementById('appt-service').value; }) || state.services[0];
-                const payload = {
-                    id: apptId || uid(), clientId: clientId, serviceId: srv.id, serviceName: srv.name,
-                    price: Number(document.getElementById('appt-price').value), duration: srv.duration || 60,
-                    date: date, time: time, cycleDays: cycleDays,
-                    status: document.getElementById('appt-status').value,
-                    notes: document.getElementById('appt-notes').value.trim(),
-                    refPhoto: apptRefPhotoData || ''
-                };
-
-                if (apptId) {
-                    const idx = state.appointments.findIndex(function (x) { return x.id === apptId; });
-                    if (idx !== -1) state.appointments[idx] = payload;
-                    showToast('Cita actualizada');
-                } else {
-                    state.appointments.push(payload);
-                    showToast('Cita agendada');
-                }
-                const client = getClientById(clientId);
-                if (client && cycleDays > 0 && payload.status === 'Completada') {
-                    client.cycleDays = cycleDays; client.nextRetouchDate = addDays(date, cycleDays);
-                }
-                saveState(); selectedAgendaDate = date; closeSheet('appt-modal'); renderAll();
-            }
-
-            function changeApptStatus(id, newStatus) {
-                const a = state.appointments.find(function (x) { return x.id === id; });
-                if (!a) return; a.status = newStatus; saveState(); renderAll(); showToast('Estado: ' + newStatus);
-            }
-
-            function completeAppointment(id) {
-                const a = state.appointments.find(function (x) { return x.id === id; });
-                if (!a) return; a.status = 'Completada';
-                const c = getClientById(a.clientId);
-                let nextISO = '';
-                if (c) { nextISO = addDays(a.date, a.cycleDays > 0 ? a.cycleDays : (c.cycleDays || 21)); c.nextRetouchDate = nextISO; }
-                saveState(); renderAll();
-                document.getElementById('complete-modal-desc').textContent = nextISO ? 'Próximo retoque: ' + formatDateLong(nextISO) + '.' : 'Cita completada.';
-                document.getElementById('complete-schedule-next-btn').onclick = function () { closeSheet('complete-modal'); openAppointmentModal(null, a.clientId, nextISO || addDays(a.date, 21)); };
-                openSheet('complete-modal');
-            }
-
-            function deleteAppointment(id) {
-                state.appointments = state.appointments.filter(function (a) { return a.id !== id; });
-                saveState(); renderAll(); showToast('Cita eliminada');
-            }
-
-            function exportBackupJSON() {
-                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url; link.download = 'vk-nails-style-respaldo-' + toLocalISO(new Date()) + '.json';
-                document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
-                showToast('Respaldo JSON descargado');
-            }
-
-            function importBackupJSON(event) {
-                const file = event.target.files && event.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    try {
-                        const parsed = JSON.parse(e.target.result);
-                        if (!parsed || !Array.isArray(parsed.clients) || !Array.isArray(parsed.appointments)) { showToast('JSON inválido', 'error'); return; }
-                        state = parsed;
-                        if (!state.settings) state.settings = { salonPhone: '' };
-                        saveState(); renderAll(); showToast('Respaldo restaurado');
-                    } catch (err) { showToast('Error al leer JSON', 'error'); }
-                };
-                reader.readAsText(file); event.target.value = '';
-            }
-
-            function openResetConfirm() { openSheet('reset-modal'); }
-            function clearAllData() {
-                const phone = cleanPhoneForWA((state.settings && state.settings.salonPhone) || DEFAULT_SALON_PHONE);
-                state = { clients: [], appointments: [], services: createDemoState().services, settings: { salonPhone: phone } };
-                saveState(); closeSheet('reset-modal'); renderAll(); showToast('Datos limpiados');
-            }
-            function loadDemoData() {
-                const p = cleanPhoneForWA((state.settings && state.settings.salonPhone) || DEFAULT_SALON_PHONE);
-                state = createDemoState(); state.settings.salonPhone = p; saveState(); closeSheet('reset-modal'); renderAll(); showToast('Datos recargados');
-            }
-
-            function openClientPortal() {
-                const portal = document.getElementById('client-portal-view');
-                const nav = document.getElementById('admin-nav');
-                const fab = document.getElementById('fab-add-btn');
-                if (portal) portal.classList.remove('hidden');
-                if (nav) nav.classList.add('hidden');
-                if (fab) fab.classList.add('hidden');
-                document.body.style.overflow = 'hidden';
-                resetPortalForm();
-            }
-
-            function closeClientPortal() {
-                document.getElementById('client-portal-view').classList.add('hidden');
-                document.getElementById('admin-nav').classList.remove('hidden');
-                document.getElementById('fab-add-btn').classList.remove('hidden');
-                document.body.style.overflow = '';
-                renderAll();
-            }
-
-            function resetPortalForm() {
-                document.getElementById('portal-booking-form').classList.remove('hidden');
-                document.getElementById('portal-confirmation').classList.add('hidden');
-                document.getElementById('portal-name').value = '';
-                document.getElementById('portal-phone').value = '';
-                document.getElementById('portal-notes').value = '';
-                setRefPhotoUI('portal', '');
-                const today = toLocalISO(new Date());
-                const dateInput = document.getElementById('portal-date');
-                dateInput.min = today; dateInput.value = today;
-                document.getElementById('portal-service-id').value = state.services[0] ? state.services[0].id : '';
-                document.getElementById('portal-time').value = '';
-                renderPortalServices();
-                renderPortalTimeSlots();
-            }
-
-            function renderPortalServices() {
-                const selectedId = document.getElementById('portal-service-id').value;
-                document.getElementById('portal-services-list').innerHTML = state.services.map(function (s) {
-                    const active = s.id === selectedId;
-                    return `<button type="button" onclick="window.selectPortalService('${s.id}')" class="w-full text-left p-3 rounded-2xl border flex items-center justify-between gap-2 ${active ? 'vk-accent-btn border-transparent font-bold' : 'bg-white border-orchid/25 text-ink'}"><div><p class="text-sm font-bold">${escapeHtml(s.name)}</p><p class="text-[11px] ${active ? 'text-white/90' : 'text-mauve'}">${s.duration || 60} min</p></div><span class="text-sm font-bold ${active ? 'text-white' : 'text-lilacDeep'}">${formatMoney(s.price)}</span></button>`;
-                }).join('');
-            }
-
-            function selectPortalService(id) { document.getElementById('portal-service-id').value = id; renderPortalServices(); }
-
-            function isSlotOccupied(dateISO, hourStr) {
-                const h = Number(hourStr.split(':')[0]);
-                return state.appointments.some(function (a) { return a.date === dateISO && a.status !== 'Cancelada' && Number(String(a.time || '00:00').split(':')[0]) === h; });
-            }
-
-            function renderPortalTimeSlots() {
-                const dateISO = document.getElementById('portal-date').value || toLocalISO(new Date());
-                const selectedTime = document.getElementById('portal-time').value;
-                document.getElementById('portal-time-slots').innerHTML = PORTAL_HOURS.map(function (h) {
-                    const occupied = isSlotOccupied(dateISO, h);
-                    const active = !occupied && selectedTime === h;
-                    if (occupied) return '<button type="button" disabled class="py-2.5 rounded-xl bg-pearlSoft border border-orchid/15 text-mauve/40 text-xs font-semibold line-through cursor-not-allowed">Ocupado</button>';
-                    return '<button type="button" onclick="window.selectPortalTime(\'' + h + '\')" class="py-2.5 rounded-xl text-xs font-bold ' + (active ? 'vk-accent-btn' : 'bg-white border border-orchid/25 text-ink') + '">' + formatTime12h(h) + '</button>';
-                }).join('');
-            }
-
-            function selectPortalTime(h) { document.getElementById('portal-time').value = h; renderPortalTimeSlots(); }
-
-            function submitPortalBooking(e) {
-                e.preventDefault();
-                const serviceId = document.getElementById('portal-service-id').value;
-                const date = document.getElementById('portal-date').value;
-                const time = document.getElementById('portal-time').value;
-                const name = document.getElementById('portal-name').value.trim();
-                const phone = document.getElementById('portal-phone').value.trim();
-                const notes = document.getElementById('portal-notes').value.trim();
-                if (!serviceId) { showToast('Elige un servicio', 'error'); return; }
-                if (!time) { showToast('Selecciona un horario disponible', 'error'); return; }
-                if (isSlotOccupied(date, time)) { showToast('Ese horario acaba de ocuparse', 'error'); renderPortalTimeSlots(); return; }
-
-                const srv = state.services.find(function (s) { return s.id === serviceId; }) || state.services[0];
-                let client = findClientByPhone(phone);
-                let isReturning = false;
-                if (client) {
-                    isReturning = true;
-                    if (notes) client.notes = client.notes ? client.notes + ' | ' + notes : notes;
-                } else {
-                    client = { id: uid(), name: name, phone: phone, firstVisit: date, cycleDays: 21, nextRetouchDate: addDays(date, 21), notes: notes || '' };
-                    state.clients.push(client);
-                }
-
-                state.appointments.push({
-                    id: uid(), clientId: client.id, serviceId: srv.id, serviceName: srv.name,
-                    price: Number(srv.price), duration: srv.duration || 60, date: date, time: time,
-                    cycleDays: 21, status: 'Pendiente', notes: notes || 'Reserva desde Portal de Clientas.',
-                    refPhoto: portalRefPhotoData || ''
-                });
-
-                saveState(); renderAll();
-                const timeLabel = formatTime12h(time);
-                document.getElementById('portal-confirm-summary').innerHTML = `
-                    ${isReturning ? '<div class="mb-2 px-3 py-2 rounded-xl bg-lilacLight border border-orchid/30 text-lilacDeep font-bold text-[11px] text-center">✨ Bienvenida de nuevo, vinculamos esta cita a tu historial</div>' : ''}
-                    <div class="flex justify-between"><span class="text-mauve">Clienta:</span><strong class="text-ink">${escapeHtml(name)}</strong></div>
-                    <div class="flex justify-between"><span class="text-mauve">Servicio:</span><strong class="text-lilacDeep">${escapeHtml(srv.name)} (${formatMoney(srv.price)})</strong></div>
-                    <div class="flex justify-between"><span class="text-mauve">Fecha:</span><strong class="text-ink capitalize">${formatDateLong(date)}</strong></div>
-                    <div class="flex justify-between"><span class="text-mauve">Hora:</span><strong class="text-ink">${escapeHtml(timeLabel)}</strong></div>
-                    ${portalRefPhotoData ? '<div class="pt-2 border-t border-orchid/15 flex items-center gap-2.5"><img src="' + portalRefPhotoData + '" onclick="window.openImageLightbox(this.src)" class="w-12 h-12 rounded-xl object-cover cursor-pointer"><span class="text-lilacDeep font-semibold">Foto de referencia adjunta</span></div>' : ''}`;
-
-                const waMsg = 'Hola ✨, solicité una cita en *V&K Nails style*:\n• *Clienta:* ' + name + '\n• *WhatsApp:* ' + phone + '\n• *Servicio:* ' + srv.name + ' (' + formatMoney(srv.price) + ')\n• *Fecha:* ' + formatDateLong(date) + '\n• *Hora:* ' + timeLabel + (notes ? '\n• *Notas:* ' + notes : '') + (portalRefPhotoData ? '\n📎 Tengo foto de referencia para enviarte.' : '');
-                const salonPhone = cleanPhoneForWA((state.settings && state.settings.salonPhone) || DEFAULT_SALON_PHONE);
-                document.getElementById('portal-confirm-wa-btn').href = buildWhatsAppUrl(salonPhone, waMsg);
-
-                document.getElementById('portal-booking-form').classList.add('hidden');
-                document.getElementById('portal-confirmation').classList.remove('hidden');
-                document.getElementById('client-portal-view').scrollTop = 0;
-                showToast('¡Cita solicitada como Pendiente!');
-            }
-
-            function renderAll() {
-                renderHome(); renderAgenda(); renderClients(); renderControl(); updateNotificationBannerUI();
-            }
-
-            // Exponer todas las funciones en window antes de DOMContentLoaded
-            window.switchTab = switchTab;
-            window.openClientPortal = openClientPortal;
-            window.closeClientPortal = closeClientPortal;
-            window.resetPortalForm = resetPortalForm;
-            window.selectPortalService = selectPortalService;
-            window.selectPortalTime = selectPortalTime;
-            window.renderPortalTimeSlots = renderPortalTimeSlots;
-            window.submitPortalBooking = submitPortalBooking;
-            window.openNotificationBannerOrAlert = openNotificationBannerOrAlert;
-            window.requestBrowserNotifications = requestBrowserNotifications;
-            window.onAgendaDateChange = onAgendaDateChange;
-            window.selectToday = selectToday;
-            window.setClientFilter = setClientFilter;
-            window.renderClients = renderClients;
-            window.openClientDetail = openClientDetail;
-            window.openClientFormModal = openClientFormModal;
-            window.saveClientForm = saveClientForm;
-            window.openAppointmentModal = openAppointmentModal;
-            window.saveAppointment = saveAppointment;
-            window.setClientMode = setClientMode;
-            window.setApptCycle = setApptCycle;
-            window.updateRetouchPreview = updateRetouchPreview;
-            window.checkScheduleConflict = checkScheduleConflict;
-            window.checkNewClientPhoneMatch = checkNewClientPhoneMatch;
-            window.unifyDuplicateClients = unifyDuplicateClients;
-            window.onServiceSelectChange = onServiceSelectChange;
-            window.changeApptStatus = changeApptStatus;
-            window.completeAppointment = completeAppointment;
-            window.deleteAppointment = deleteAppointment;
-            window.openServiceModal = openServiceModal;
-            window.saveService = saveService;
-            window.deleteService = deleteService;
-            window.saveSalonSettings = saveSalonSettings;
-            window.copyBookingLink = copyBookingLink;
-            window.exportBackupJSON = exportBackupJSON;
-            window.importBackupJSON = importBackupJSON;
-            window.openResetConfirm = openResetConfirm;
-            window.clearAllData = clearAllData;
-            window.loadDemoData = loadDemoData;
-            window.closeSheet = closeSheet;
-            window.closeModalOnBackdrop = closeModalOnBackdrop;
-            window.handleRefPhotoUpload = handleRefPhotoUpload;
-            window.removeRefPhoto = removeRefPhoto;
-            window.openImageLightbox = openImageLightbox;
-            window.closeImageLightbox = closeImageLightbox;
-
-            document.addEventListener('DOMContentLoaded', function () {
-                try {
-                    loadState();
-                    renderAll();
-                    const params = new URLSearchParams(window.location.search);
-                    if (params.get('vista') === 'clienta') {
-                        window.openClientPortal();
-                    }
-                } catch (err) {
-                    console.error('Error al iniciar V&K Nails style:', err);
-                }
-            });
-        })();
-    </script>
+      `).join('');
+    }
+
+    function toggleStatus(id) {
+      const appt = state.appointments.find(a => a.id === id);
+      if (!appt) return;
+      appt.status = appt.status === 'Confirmada' ? 'Pendiente' : 'Confirmada';
+      saveState();
+      render();
+    }
+
+    function switchTab(tab) {
+      ['inicio', 'agenda', 'clientas', 'control'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function openNewModal() {
+      document.getElementById('new-appt-form').reset();
+      document.getElementById('m-price').value = 25;
+      document.getElementById('m-time').value = '10:00';
+      document.getElementById('m-match').style.display = 'none';
+      document.getElementById('new-modal').style.display = 'flex';
+    }
+    function closeNewModal() {
+      document.getElementById('new-modal').style.display = 'none';
+    }
+
+    let matchedClientId = null;
+    document.getElementById('m-phone').addEventListener('input', function () {
+      const match = findClientByPhone(this.value);
+      const box = document.getElementById('m-match');
+      if (match) {
+        matchedClientId = match.id;
+        box.style.display = 'block';
+        box.innerHTML = `Ya existe: <strong>${match.name}</strong> <button type="button" class="btn btn-soft" style="padding:4px 8px;margin-left:6px;" onclick="applyMatchedClient()">Usar ficha</button>`;
+      } else {
+        matchedClientId = null;
+        box.style.display = 'none';
+      }
+    });
+
+    function applyMatchedClient() {
+      const c = state.clients.find(x => x.id === matchedClientId);
+      if (!c) return;
+      document.getElementById('m-name').value = c.name;
+      document.getElementById('m-notes').value = c.notes || '';
+    }
+
+    document.getElementById('new-appt-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const phone = document.getElementById('m-phone').value.trim();
+      const name = document.getElementById('m-name').value.trim();
+      const service = document.getElementById('m-service').value;
+      const price = Number(document.getElementById('m-price').value || 0);
+      const time = document.getElementById('m-time').value;
+      const notes = document.getElementById('m-notes').value.trim();
+
+      let client = findClientByPhone(phone);
+      if (!client) {
+        client = {
+          id: 'c_' + Date.now(),
+          name,
+          phone,
+          notes,
+          firstVisit: new Date().toISOString().slice(0, 10)
+        };
+        state.clients.push(client);
+      } else {
+        if (name) client.name = name;
+        if (notes) client.notes = [client.notes, notes].filter(Boolean).join(' • ');
+      }
+
+      state.appointments.push({
+        id: 'a_' + Date.now(),
+        clientId: client.id,
+        service,
+        price,
+        time,
+        status: 'Confirmada',
+        notes
+      });
+
+      saveState();
+      closeNewModal();
+      render();
+    });
+
+    function saveWaConfig() {
+      const digits = document.getElementById('cfg-wa').value.replace(/\D/g, '');
+      state.wa = digits || DEFAULT_WA;
+      saveState();
+      render();
+      alert('WhatsApp guardado.');
+    }
+
+    function mergeDuplicateClients() {
+      const groups = new Map();
+      for (const c of state.clients) {
+        const key = normalizePhone(c.phone);
+        if (!key) continue;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(c);
+      }
+      let mergedCount = 0;
+      const removeIds = new Set();
+
+      for (const [, list] of groups.entries()) {
+        if (list.length < 2) continue;
+        const primary = list[0];
+        const duplicates = list.slice(1);
+        for (const dup of duplicates) {
+          removeIds.add(dup.id);
+          mergedCount++;
+          if (dup.firstVisit && (!primary.firstVisit || dup.firstVisit < primary.firstVisit)) {
+            primary.firstVisit = dup.firstVisit;
+          }
+          if (dup.notes && !String(primary.notes || '').includes(dup.notes)) {
+            primary.notes = [primary.notes, dup.notes].filter(Boolean).join(' • ');
+          }
+          for (const appt of state.appointments) {
+            if (appt.clientId === dup.id) appt.clientId = primary.id;
+          }
+        }
+      }
+
+      state.clients = state.clients.filter(c => !removeIds.has(c.id));
+      saveState();
+      render();
+      document.getElementById('merge-result').textContent =
+        mergedCount > 0 ? `Se fusionaron ${mergedCount} ficha(s) duplicada(s).` : 'No se encontraron duplicados.';
+    }
+
+    render();
+  </script>
 </body>
 </html>
