@@ -14,7 +14,6 @@
       --primary: #9C6ADE;
       --primary-2: #B68CEB;
       --primary-soft: #F4EEFC;
-      --pink-soft: #FDEEF6;
       --text: #2D1B3B;
       --muted: #6C577C;
       --ok: #177E52;
@@ -23,54 +22,37 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bot) 100%);
-      color: var(--text);
-      padding: 18px 14px 44px;
+      color: var(--text); padding: 18px 14px 44px;
     }
     .wrap { max-width: 450px; margin: 0 auto; }
-
     .hero {
       background: linear-gradient(180deg, #FFFFFF 0%, #FCF9FE 100%);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      border: 1px solid var(--border); border-radius: 28px;
+      padding: 22px 18px; text-align: center; box-shadow: var(--shadow); margin-bottom: 14px;
     }
     .logo {
-      width: 74px; height: 74px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
+      width: 74px; height: 74px; margin: 0 auto 12px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #FFFFFF, #F7ECF8 60%, #EADCF7 100%);
       border: 2px solid var(--border-strong);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: var(--primary); font-weight: 900; font-size: 21px; line-height: 1;
       box-shadow: 0 8px 20px rgba(156,106,222,0.20);
     }
-    .logo span {
-      font-size: 9px; font-weight: 700; color: var(--muted);
-      letter-spacing: 0.7px; margin-top: 3px;
-    }
+    .logo span { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.7px; margin-top: 3px; }
     h1 { margin: 0; font-size: 23px; font-weight: 800; color: var(--text); }
     .subtitle { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
-
     .card {
       background: linear-gradient(180deg, #FFFFFF 0%, #FCF9FE 100%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 18px 16px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
     .step-title {
       display: flex; align-items: center; gap: 9px;
       font-size: 14px; font-weight: 800; color: var(--text);
-      margin: 0 0 12px; padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .step-num {
       width: 25px; height: 25px; border-radius: 50%;
@@ -79,73 +61,48 @@
       align-items: center; justify-content: center;
       box-shadow: 0 4px 10px rgba(156,106,222,0.28);
     }
-
-    label {
-      display: block; font-size: 12px; font-weight: 700;
-      color: var(--muted); margin: 12px 0 5px;
-    }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 12px 0 5px; }
     input, select, textarea {
-      width: 100%; padding: 12px 13px;
-      border-radius: 14px; border: 1.5px solid var(--border-strong);
-      font-size: 15px; color: var(--text); background: #FFFFFF;
-      outline: none; font-family: inherit;
+      width: 100%; padding: 12px 13px; border-radius: 14px;
+      border: 1.5px solid var(--border-strong); font-size: 15px; color: var(--text);
+      background: #FFFFFF; outline: none; font-family: inherit;
       box-shadow: 0 2px 6px rgba(156, 106, 222, 0.04);
       transition: border-color .18s ease, box-shadow .18s ease;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(156,106,222,0.14);
+      border-color: var(--primary); box-shadow: 0 0 0 4px rgba(156,106,222,0.14);
     }
     select {
-      appearance: none;
-      -webkit-appearance: none;
+      appearance: none; -webkit-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239C6ADE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 36px;
+      background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px;
     }
-
     .photo-drop {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 14px 12px;
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 14px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 13px; font-weight: 700;
-      cursor: pointer; text-align: center;
-      transition: background .18s ease, border-color .18s ease;
+      width: 100%; padding: 14px 12px; border: 1.5px dashed var(--border-strong);
+      border-radius: 14px; background: var(--primary-soft); color: var(--primary);
+      font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
     }
-    .photo-drop:active { background: #E9DCFA; border-color: var(--primary); }
     .photo-preview {
       max-width: 100%; max-height: 190px; border-radius: 14px;
-      margin-top: 10px; display: none;
-      border: 1px solid var(--border); object-fit: cover;
+      margin-top: 10px; display: none; border: 1px solid var(--border); object-fit: cover;
     }
-
-    .slots {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
-    }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .slot-btn {
-      padding: 10px 6px; border-radius: 13px;
-      border: 1.5px solid var(--border-strong);
-      background: #FCF9FE; color: var(--text);
-      font-size: 13px; font-weight: 700; cursor: pointer;
-      transition: all .15s ease;
+      padding: 10px 6px; border-radius: 13px; border: 1.5px solid var(--border-strong);
+      background: #FCF9FE; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .slot-btn.active {
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff; border-color: transparent;
-      box-shadow: 0 6px 14px rgba(156,106,222,0.28);
+      color: #fff; border-color: transparent; box-shadow: 0 6px 14px rgba(156,106,222,0.28);
     }
-
     .btn-primary {
       width: 100%; padding: 14px; border: none; border-radius: 16px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 22px rgba(156,106,222,0.30);
-      margin-top: 14px;
+      box-shadow: 0 10px 22px rgba(156,106,222,0.30); margin-top: 14px;
     }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
     .btn-wa {
       width: 100%; padding: 14px; border: none; border-radius: 16px;
       background: #25D366; color: #fff; font-size: 16px; font-weight: 800;
@@ -153,13 +110,10 @@
       align-items: center; justify-content: center; gap: 8px; margin-top: 12px;
       box-shadow: 0 8px 18px rgba(37, 211, 102, 0.25);
     }
-
     .confirm-box { display: none; text-align: center; }
     .summary {
-      text-align: left; background: var(--primary-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; font-size: 14px; line-height: 1.65;
-      margin: 12px 0;
+      text-align: left; background: var(--primary-soft); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; font-size: 14px; line-height: 1.65; margin: 12px 0;
     }
     .badge {
       display: inline-block; padding: 5px 12px; border-radius: 999px;
@@ -217,21 +171,21 @@
         <label for="client-phone">Tu WhatsApp</label>
         <input type="tel" id="client-phone" placeholder="Ej: 0412 1234567" required />
 
-        <button type="submit" class="btn-primary">Confirmar solicitud de cita</button>
-        <p class="note">Al confirmar, podrás enviar tu comprobante directo por WhatsApp al 0412 2118390.</p>
+        <button type="submit" id="submit-btn" class="btn-primary">Confirmar solicitud de cita</button>
+        <p class="note">Tu cita se envía directo a nuestra agenda y podrás confirmar por WhatsApp al 0412 2118390.</p>
       </div>
     </form>
 
     <div id="confirm-box" class="card confirm-box">
-      <span class="badge">¡Solicitud lista!</span>
+      <span class="badge">¡Solicitud registrada!</span>
       <h2 style="margin:12px 0 4px;font-size:20px;">¡Gracias por agendar!</h2>
-      <p style="margin:0;font-size:13px;color:var(--muted);">Toca el botón de abajo para enviarnos tu cita por WhatsApp y dejarla confirmada.</p>
+      <p style="margin:0;font-size:13px;color:var(--muted);">Ya recibimos tu cita en la agenda. Toca el botón de abajo para enviarnos tu comprobante por WhatsApp.</p>
       <div class="summary" id="confirm-summary"></div>
       <a id="wa-link" class="btn-wa" href="#" target="_blank" rel="noopener">
         Enviar comprobante por WhatsApp
       </a>
       <p class="note" id="photo-reminder" style="display:none;color:var(--primary);font-weight:700;">
-        📎 Recuerda adjuntar tu foto de referencia en el chat de WhatsApp.
+        📎 Recuerda adjuntar tu foto de referencia en el chat de WhatsApp si no se envió completa.
       </p>
       <button type="button" class="btn-primary" style="background:var(--primary-soft);color:var(--primary);box-shadow:none;" onclick="location.reload()">
         Agendar otra cita
@@ -239,13 +193,31 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, doc, setDoc, collection, addDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDcVeaJGNkF33FiLq9tkCOLJp1u4e1kG4w",
+      authDomain: "vk-nails-style.firebaseapp.com",
+      projectId: "vk-nails-style",
+      storageBucket: "vk-nails-style.firebasestorage.app",
+      messagingSenderId: "498568622322",
+      appId: "1:498568622322:web:408a857ac113d93070206b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const BUSINESS_WA = '584122118390'; // 0412 2118390
-    const HOURS = [
-      '09:00', '10:00', '11:00', '12:00',
-      '13:00', '14:00', '15:00', '16:00',
-      '17:00', '18:00', '19:00'
-    ];
+    const HOURS = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+
+    function normalizePhone10(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      return digits.length >= 10 ? digits.slice(-10) : digits;
+    }
 
     function formatTime12h(t24) {
       const [hStr, mStr] = t24.split(':');
@@ -282,63 +254,113 @@
       slotsEl.appendChild(btn);
     });
 
-    let hasPhoto = false;
+    let compressedPhoto = '';
     const photoInput = document.getElementById('ref-photo');
     const photoDrop = document.querySelector('.photo-drop');
     photoInput.addEventListener('change', function () {
       const file = this.files[0];
       if (!file) return;
-      hasPhoto = true;
       photoDrop.textContent = '📷 ' + file.name;
       const reader = new FileReader();
       reader.onload = e => {
-        const img = document.getElementById('photo-preview');
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 540;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          compressedPhoto = canvas.toDataURL('image/jpeg', 0.65);
+          const prev = document.getElementById('photo-preview');
+          prev.src = compressedPhoto;
+          prev.style.display = 'block';
+        };
         img.src = e.target.result;
-        img.style.display = 'block';
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('booking-form').addEventListener('submit', function (e) {
+    document.getElementById('booking-form').addEventListener('submit', async function (e) {
       e.preventDefault();
       const time = timeInput.value;
       if (!time) {
         alert('Por favor selecciona un horario.');
         return;
       }
+
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando cita...';
+
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
+      const phoneKey = normalizePhone10(phone);
       const service = document.getElementById('service').value;
       const date = dateInput.value;
       const notes = document.getElementById('notes').value.trim();
 
-      const timeLabel = formatTime12h(time);
-      const dateLabel = formatDateLong(date);
+      try {
+        const clientId = 'c_' + (phoneKey || Date.now());
+        await setDoc(doc(db, 'clients', clientId), {
+          name,
+          phone,
+          phoneKey,
+          notes,
+          lastVisit: date,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
 
-      document.getElementById('confirm-summary').innerHTML =
-        '<strong>Clienta:</strong> ' + name + '<br>' +
-        '<strong>WhatsApp:</strong> ' + phone + '<br>' +
-        '<strong>Servicio:</strong> ' + service + '<br>' +
-        '<strong>Fecha:</strong> ' + dateLabel + '<br>' +
-        '<strong>Hora:</strong> ' + timeLabel +
-        (notes ? '<br><strong>Detalles:</strong> ' + notes : '');
+        await addDoc(collection(db, 'appointments'), {
+          clientId,
+          clientName: name,
+          clientPhone: phone,
+          service,
+          date,
+          time,
+          price: 0,
+          status: 'Pendiente',
+          notes,
+          photo: compressedPhoto || '',
+          source: 'web',
+          createdAt: serverTimestamp()
+        });
 
-      const msg =
-        'Hola V&K Nails style ✨, quiero agendar una cita:\n\n' +
-        '• *Clienta:* ' + name + '\n' +
-        '• *WhatsApp:* ' + phone + '\n' +
-        '• *Servicio:* ' + service + '\n' +
-        '• *Fecha:* ' + dateLabel + '\n' +
-        '• *Hora:* ' + timeLabel +
-        (notes ? '\n• *Detalles:* ' + notes : '') +
-        (hasPhoto ? '\n• *Nota:* Te envío foto de referencia por aquí.' : '');
+        const timeLabel = formatTime12h(time);
+        const dateLabel = formatDateLong(date);
 
-      document.getElementById('wa-link').href = 'https://wa.me/' + BUSINESS_WA + '?text=' + encodeURIComponent(msg);
-      if (hasPhoto) document.getElementById('photo-reminder').style.display = 'block';
+        document.getElementById('confirm-summary').innerHTML =
+          '<strong>Clienta:</strong> ' + name + '<br>' +
+          '<strong>WhatsApp:</strong> ' + phone + '<br>' +
+          '<strong>Servicio:</strong> ' + service + '<br>' +
+          '<strong>Fecha:</strong> ' + dateLabel + '<br>' +
+          '<strong>Hora:</strong> ' + timeLabel +
+          (notes ? '<br><strong>Detalles:</strong> ' + notes : '');
 
-      document.getElementById('booking-form').style.display = 'none';
-      document.getElementById('confirm-box').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+        const msg =
+          'Hola V&K Nails style ✨, quiero agendar una cita:\n\n' +
+          '• *Clienta:* ' + name + '\n' +
+          '• *WhatsApp:* ' + phone + '\n' +
+          '• *Servicio:* ' + service + '\n' +
+          '• *Fecha:* ' + dateLabel + '\n' +
+          '• *Hora:* ' + timeLabel +
+          (notes ? '\n• *Detalles:* ' + notes : '') +
+          (compressedPhoto ? '\n• *Nota:* Adjunté foto de referencia en la reserva.' : '');
+
+        document.getElementById('wa-link').href = 'https://wa.me/' + BUSINESS_WA + '?text=' + encodeURIComponent(msg);
+        if (compressedPhoto) document.getElementById('photo-reminder').style.display = 'block';
+
+        document.getElementById('booking-form').style.display = 'none';
+        document.getElementById('confirm-box').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error(err);
+        alert('No se pudo guardar en la nube. Verifica tu conexión e intenta de nuevo.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirmar solicitud de cita';
+      }
     });
   </script>
 </body>
