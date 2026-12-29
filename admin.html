@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>V&amp;K Nails style — Panel Manicurista</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#9C6ADE" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
       --bg-top: #FDF9FC;
@@ -417,7 +420,6 @@
       appointments: []
     };
 
-    // PIN
     window.unlockWithPin = function () {
       const val = document.getElementById('pin-input').value;
       if (val === ADMIN_PIN) {
@@ -468,7 +470,6 @@
       return state.clients.find(c => normalizePhone10(c.phone) === key) || null;
     }
 
-    // Escuchar en tiempo real Firestore
     onSnapshot(collection(db, 'clients'), snap => {
       state.clients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById('sync-status').textContent = 'Conectado en tiempo real ✓';
@@ -764,6 +765,13 @@
     };
 
     window.render();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
