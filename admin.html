@@ -172,14 +172,81 @@
     .section { display: none; }
     .section.active { display: block; }
 
+    /* Modales con estética perlada mejorada */
     .modal {
-      position: fixed; inset: 0; z-index: 80; background: rgba(45,27,59,0.48);
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(45, 27, 59, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-card {
-      width: 100%; max-width: 440px; background: var(--card); border-radius: 24px;
-      padding: 18px; max-height: 90vh; overflow: auto; box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+      width: 100%; max-width: 440px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCF9FE 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 20px 18px 22px;
+      max-height: 90vh; overflow: auto;
+      box-shadow: 0 22px 48px rgba(45, 27, 59, 0.22);
     }
+    .modal-card .row-between {
+      padding-bottom: 12px;
+      margin-bottom: 10px !important;
+      border-bottom: 1px solid var(--border);
+    }
+    #appt-modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .modal-card label {
+      margin: 12px 0 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .modal-card input,
+    .modal-card select,
+    .modal-card textarea {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: 0 2px 6px rgba(156, 106, 222, 0.04);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .modal-card input:focus,
+    .modal-card select:focus,
+    .modal-card textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(156, 106, 222, 0.14);
+    }
+    .modal-card select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239C6ADE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+    .photo-drop {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 12px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: center;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .photo-drop:active { background: #E9DCFA; border-color: var(--primary); }
+    #appt-form button[type="submit"] {
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 15px;
+      box-shadow: 0 10px 22px rgba(156, 106, 222, 0.30);
+    }
+
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .actions-gap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: flex-end; }
   </style>
@@ -367,9 +434,10 @@
         <label for="a-notes">Notas / Diseño</label>
         <textarea id="a-notes" rows="2" placeholder="Largo, tono, pedrería..."></textarea>
 
-        <label for="a-photo">Foto de referencia (opcional)</label>
-        <input id="a-photo" type="file" accept="image/*" onchange="handlePhotoUpload(this)" />
-        <img id="a-photo-preview" style="display:none;max-width:100%;max-height:150px;border-radius:12px;margin-top:8px;" />
+        <label>Foto de referencia (opcional)</label>
+        <label for="a-photo" class="photo-drop">📷 Toca para subir imagen de referencia</label>
+        <input id="a-photo" type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(this)" />
+        <img id="a-photo-preview" style="display:none;max-width:100%;max-height:160px;border-radius:14px;margin-top:10px;border:1px solid var(--border);object-fit:cover;" />
 
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px;">Guardar cita</button>
       </form>
